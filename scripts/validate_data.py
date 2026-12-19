@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate study-workbench stage JSON files against the data contract."""
+"""Validate study-workbench stage JSON files against the multi-type data contract."""
 
 from __future__ import annotations
 
@@ -11,8 +11,9 @@ REQUIRED_STAGE_KEYS = ("stageId", "title", "units")
 REQUIRED_UNIT_KEYS = ("id", "title", "estimatedMinutes", "vocab", "grammarAnchors", "quizzes")
 REQUIRED_VOCAB_KEYS = ("word", "phonetic", "pos", "meaning", "examTag")
 REQUIRED_GRAMMAR_KEYS = ("point", "explanation", "exam00015Link")
-REQUIRED_QUIZ_KEYS = ("id", "type", "stem", "options", "answerIndex", "hint", "analysis")
+REQUIRED_BASE_QUIZ_KEYS = ("id", "type", "stem", "hint", "analysis")
 REQUIRED_ANALYSIS_KEYS = ("wrongReason", "examPoint", "extension")
+SUPPORTED_QUIZ_TYPES = ("mcq", "tfng", "fill", "order")
 
 
 def validate_stage_file(path: Path) -> list[str]:
@@ -92,7 +93,7 @@ def validate_stage_file(path: Path) -> list[str]:
                 if not isinstance(quiz, dict):
                     errors.append(f"{q_prefix}: 必须是对象")
                     continue
-                for k in REQUIRED_QUIZ_KEYS:
+                for k in REQUIRED_BASE_QUIZ_KEYS:
                     if k not in quiz:
                         errors.append(f"{q_prefix}: 缺少字段 `{k}`")
 
@@ -104,16 +105,34 @@ def validate_stage_file(path: Path) -> list[str]:
                 else:
                     seen_quiz_ids.add(qid)
 
-                if quiz.get("type") != "mcq":
-                    errors.append(f"{q_prefix} ({qid}): `type` 目前必须为 `mcq`")
-
-                options = quiz.get("options")
-                if not isinstance(options, list) or len(options) != 4 or not all(isinstance(o, str) and o.strip() for o in options):
-                    errors.append(f"{q_prefix} ({qid}): `options` 必须是长度为 4 的非空字符串数组")
-
-                ans = quiz.get("answerIndex")
-                if not isinstance(ans, int) or isinstance(ans, bool) or not (0 <= ans <= 3):
-                    errors.append(f"{q_prefix} ({qid}): `answerIndex` 必须是 0–3 的整数")
+                qtype = quiz.get("type")
+                if qtype not in SUPPORTED_QUIZ_TYPES:
+                    errors.append(f"{q_prefix} ({qid}): `type` 必须是 {SUPPORTED_QUIZ_TYPES} 之一")
+                elif qtype == "mcq":
+                    options = quiz.get("options")
+                    if not isinstance(options, list) or len(options) != 4 or not all(isinstance(o, str) and o.strip() for o in options):
+                        errors.append(f"{q_prefix} ({qid}): mcq 的 `options` 必须是长度为 4 的非空字符串数组")
+                    ans = quiz.get("answerIndex")
+                    if not isinstance(ans, int) or isinstance(ans, bool) or not (0 <= ans <= 3):
+                        errors.append(f"{q_prefix} ({qid}): mcq 的 `answerIndex` 必须是 0–3 的整数")
+                elif qtype == "tfng":
+                    options = quiz.get("options")
+                    if not isinstance(options, list) or len(options) != 3 or not all(isinstance(o, str) and o.strip() for o in options):
+                        errors.append(f"{q_prefix} ({qid}): tfng 的 `options` 必须是长度为 3 的非空字符串数组")
+                    ans = quiz.get("answerIndex")
+                    if not isinstance(ans, int) or isinstance(ans, bool) or not (0 <= ans <= 2):
+                        errors.append(f"{q_prefix} ({qid}): tfng 的 `answerIndex` 必须是 0–2 的整数")
+                elif qtype == "fill":
+                    answers = quiz.get("acceptableAnswers")
+                    if not isinstance(answers, list) or len(answers) == 0 or not all(isinstance(a, str) and a.strip() for a in answers):
+                        errors.append(f"{q_prefix} ({qid}): fill 的 `acceptableAnswers` 必须是非空字符串数组")
+                elif qtype == "order":
+                    tokens = quiz.get("tokens")
+                    if not isinstance(tokens, list) or len(tokens) < 2 or not all(isinstance(t, str) and t.strip() for t in tokens):
+                        errors.append(f"{q_prefix} ({qid}): order 的 `tokens` 必须是至少 2 个非空词块的数组")
+                    ans_sent = quiz.get("answerSentence")
+                    if not isinstance(ans_sent, str) or not ans_sent.strip():
+                        errors.append(f"{q_prefix} ({qid}): order 的 `answerSentence` 必须是非空字符串")
 
                 for text_key in ("stem", "hint"):
                     if not isinstance(quiz.get(text_key), str) or not quiz[text_key].strip():
@@ -155,7 +174,13 @@ def main() -> int:
             unit_count = len(data["units"])
             quiz_count = sum(len(u["quizzes"]) for u in data["units"])
             vocab_count = sum(len(u["vocab"]) for u in data["units"])
-            print(f"[PASS] {path.name}: {unit_count} 单元 | {vocab_count} 核心词 | {quiz_count} 随堂测")
+            type_counts: dict[str, int] = {}
+            for u in data["units"]:
+                for q in u["quizzes"]:
+                    t = q["type"]
+                    type_counts[t] = type_counts.get(t, 0) + 1
+            summary = ", ".join(f"{k}:{v}" for k, v in sorted(type_counts.items()))
+            print(f"[PASS] {path.name}: {unit_count} 单元 | {vocab_count} 核心词 | {quiz_count} 随堂测 ({summary})")
 
     if all_errors:
         print("\n[FAIL] 校验发现以下问题：")

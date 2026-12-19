@@ -1,7 +1,7 @@
 {
   "stageId": "stage1-l1-30",
   "title": "第一阶段：零基础破冰与核心句型（L1–30）",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "units": [
     {
       "id": "L01-02",
@@ -101,39 +101,54 @@
           }
         },
         {
-          "id": "q-l01-3",
-          "type": "mcq",
-          "stem": "This is ___ book, not yours.",
+          "id": "q-l01-tfng",
+          "type": "tfng",
+          "stem": "【阅读判断】根据 Lesson 1 课文：The woman's handbag is new and expensive.",
           "options": [
-            "I",
-            "me",
-            "my",
-            "mine"
+            "True (正确)",
+            "False (错误)",
+            "Not Given (未提及)"
           ],
           "answerIndex": 2,
-          "hint": "空格后面紧跟名词 book。想一想：哪种代词形式能直接放在名词前面，而其他几种为什么不行？",
+          "hint": "回到 L1 课文核对：对话里有没有提到手提包是不是“新的”或“昂贵的”？注意区分“与原文矛盾”和“原文未提及”。",
           "analysis": {
-            "wrongReason": "容易混淆形容词性物主代词与名词性物主代词（mine 后不能再接名词），或误用主格 I。",
-            "examPoint": "NCE1 L1-2 物主代词用法；00015「完形补文」高频考点——人称代词与物主代词形态转换。",
-            "extension": "This is my coat. = This coat is mine.（注意名词位置决定代词形式）"
+            "wrongReason": "容易凭主观猜测选 False，但原文只确认了包是这位女士的，完全没提价格和新旧，符合 00015 的 Not Given 判定标准。",
+            "examPoint": "NCE1 L1 课文细节核对；00015「阅读判断」高频陷阱——原文未提及细节应选 Not Given。",
+            "extension": "做 00015 阅读判断时，只有在原文找到明确相反表述才选 False，找不到依据选 Not Given。"
           }
         },
         {
-          "id": "q-l01-4",
-          "type": "mcq",
-          "stem": "— Is that your skirt? — No, ___. It is my sister's.",
-          "options": [
-            "it isn't",
-            "that isn't",
-            "it not is",
-            "this isn't"
+          "id": "q-l01-fill",
+          "type": "fill",
+          "stem": "【完形补文】This is ___ (I) new watch, not yours.",
+          "acceptableAnswers": [
+            "my"
           ],
-          "answerIndex": 0,
-          "hint": "问句用 that 提问。回忆 L1 的规则：答语里能不能照搬 that？否定词 not 应该放在哪个词后面？",
+          "placeholder": "输入 I 的正确物主代词形式",
+          "hint": "空格后面紧跟名词短语 new watch，需要把括号里的主格代词变成表示“我的”的形容词性物主代词。",
           "analysis": {
-            "wrongReason": "容易照抄问句主语误选 that isn't，或语序混乱误选 it not is。",
-            "examPoint": "NCE1 L1-2 指示代词否定简略答语；00015 基础语法代词回指规则。",
-            "extension": "Is that your house? — No, it isn't. It's my friend's."
+            "wrongReason": "容易直接填 I 或误拼为 mine（mine 是名词性物主代词，后面不能再接名词）。",
+            "examPoint": "NCE1 L1-2 物主代词；00015「完形补文」代词格转换必考题。",
+            "extension": "I → my（我的）→ mine（我的东西）；you → your → yours。"
+          }
+        },
+        {
+          "id": "q-l01-order",
+          "type": "order",
+          "stem": "【词块组句】将下列词块排成正确的一般疑问句：",
+          "zhPrompt": "这是你的手提包吗？",
+          "tokens": [
+            "your",
+            "Is",
+            "handbag?",
+            "this"
+          ],
+          "answerSentence": "Is this your handbag?",
+          "hint": "英语一般疑问句需要把 be 动词放在句首，接着是指示代词主语，最后是“物主代词 + 名词”。",
+          "analysis": {
+            "wrongReason": "容易受中文语序影响排成 This is your handbag?（陈述语序）。",
+            "examPoint": "NCE1 L1-2 一般疑问句语序；00015「短文写作」疑问句倒装规范。",
+            "extension": "Is that your car? / Is this your book?"
           }
         }
       ],
@@ -305,39 +320,55 @@
           }
         },
         {
-          "id": "q-l03-3",
-          "type": "mcq",
-          "stem": "Sorry, sir. This is ___ five, not number three.",
+          "id": "q-l03-tfng",
+          "type": "tfng",
+          "stem": "【阅读判断】根据 Lesson 3 课文：The attendant gives the man the right umbrella at the very beginning.",
           "options": [
-            "the number",
-            "a number",
-            "number",
-            "numbers"
+            "True (正确)",
+            "False (错误)",
+            "Not Given (未提及)"
           ],
-          "answerIndex": 2,
-          "hint": "表示“几号”编号时，基数词放在名词后面，此时该名词前面需要加冠词吗？需要变复数吗？",
+          "answerIndex": 1,
+          "hint": "回忆 L3 课文情节：侍者一开始递过去的那把伞，是这位先生自己的吗？原文有明确否定句。",
           "analysis": {
-            "wrongReason": "容易习惯性加上冠词 the 或 a，混淆了“编号（Number + 基数词）”与“数量（a number of / the number of）”。",
-            "examPoint": "NCE1 L3-4 编号表达零冠词规则；00015「阅读选择」与「填词补文」中 number 相关搭配辨析。",
-            "extension": "Please turn to Page 10 / Room 205 / Bus Number 5.（名词+基数词均不加冠词）"
+            "wrongReason": "忽略了 at the very beginning（一开始），原文中先生明确说 This is not my umbrella.，与题干直接矛盾。",
+            "examPoint": "NCE1 L3 课文细节；00015「阅读判断」矛盾信息选 False。",
+            "extension": "原文出现明确否定（not / never / no）与题干肯定表述冲突时，果断选 False。"
           }
         },
         {
-          "id": "q-l03-4",
-          "type": "mcq",
-          "stem": "Here ___ your coat and your umbrella, sir.",
-          "options": [
-            "is",
-            "are",
-            "am",
-            "be"
+          "id": "q-l03-fill",
+          "type": "fill",
+          "stem": "【完形补文】Here ___ (be) your coat and your umbrella, sir.",
+          "acceptableAnswers": [
+            "are"
           ],
-          "answerIndex": 1,
-          "hint": "倒装句里，真正的主语藏在动词后面。把它完整找出来，数一数一共有几样东西？",
+          "placeholder": "输入 be 动词的正确现在时形式",
+          "hint": "这是 Here 开头的倒装句，先找出后面的真实主语（由 and 连接的两件物品），再决定 be 动词用单数还是复数。",
           "analysis": {
-            "wrongReason": "只盯着紧挨着动词的单数名词 coat 而误选 is，混淆了 Here 倒装句中“A and B”作复数主语的规则。",
-            "examPoint": "NCE1 L3-4 并列主语与倒装句一致；00015「短文写作」倒装句主谓一致高频考点。",
-            "extension": "Here are two useful tips for your exam preparation."
+            "wrongReason": "容易只看紧挨着的单数名词 coat 而误填 is。",
+            "examPoint": "NCE1 L3-4 倒装句主谓一致；00015「完形补文」动词时态与主谓一致。",
+            "extension": "Here is your ticket. / Here are your coat and your umbrella."
+          }
+        },
+        {
+          "id": "q-l03-order",
+          "type": "order",
+          "stem": "【词块组句】将下列词块排成正确的否定句：",
+          "zhPrompt": "这不是我的雨伞。",
+          "tokens": [
+            "umbrella.",
+            "not",
+            "is",
+            "my",
+            "This"
+          ],
+          "answerSentence": "This is not my umbrella.",
+          "hint": "先放主语和 be 动词，再紧跟否定词，最后接“物主代词 + 名词”。",
+          "analysis": {
+            "wrongReason": "容易误排成 This not is my umbrella.，忘记 not 必须位于 be 动词之后。",
+            "examPoint": "NCE1 L3-4 含 be 动词否定句语序；00015「短文写作」基础否定句。",
+            "extension": "This is not my ticket. / It is not my suit."
           }
         }
       ],
@@ -526,39 +557,56 @@
           }
         },
         {
-          "id": "q-l05-3",
-          "type": "mcq",
-          "stem": "This is Hans. ___ is German. Nice to meet you.",
+          "id": "q-l05-tfng",
+          "type": "tfng",
+          "stem": "【阅读判断】根据 Lesson 5 课文：Both Luming and Xiaohui are Chinese students.",
           "options": [
-            "He",
-            "She",
-            "His",
-            "Him"
+            "True (正确)",
+            "False (错误)",
+            "Not Given (未提及)"
           ],
           "answerIndex": 0,
-          "hint": "空格在句首充当什么成分？它指代的 Hans 是谁？逐个排除不能作这个成分的选项。",
+          "hint": "回看 L5 课文最后两句：Mr. Blake 介绍 Luming 和 Xiaohui 时分别说他们是哪国人？",
           "analysis": {
-            "wrongReason": "容易误选形容词性物主代词 His 或宾格 Him 作主语。",
-            "examPoint": "NCE1 L5-6 人称代词主格；00015「完形补文」代词格的辨析。",
-            "extension": "This is Naoko. She is Japanese. She is a new student."
+            "wrongReason": "不熟悉 Both A and B（A和B两者都）的同义改写，原文说 He's Chinese. 和 She's Chinese, too.，与题干完全一致。",
+            "examPoint": "NCE1 L5 课文细节；00015「阅读判断」同义归纳（...too → both...and...）选 True。",
+            "extension": "00015 阅读判断常把原文两句合并成 Both ... and ... 来考查归纳能力。"
           }
         },
         {
-          "id": "q-l05-4",
-          "type": "mcq",
-          "stem": "This is ___ Italian car, and that is ___ Japanese car.",
-          "options": [
-            "a; a",
-            "an; an",
-            "an; a",
-            "a; an"
+          "id": "q-l05-fill",
+          "type": "fill",
+          "stem": "【完形补文】There are many ___ (student) in Mr. Blake's class.",
+          "acceptableAnswers": [
+            "students"
           ],
-          "answerIndex": 2,
-          "hint": "把 Italian 和 Japanese 大声读出来，注意听第一个音（不是看第一个字母）。",
+          "placeholder": "输入 student 的正确形式",
+          "hint": "注意前面有两个复数信号词：are 和 many，括号里的可数名词需要变成什么形式？",
           "analysis": {
-            "wrongReason": "容易凭感觉统一填 a 或统一填 an，忽略了元音音素开头必须用 an 的规则。",
-            "examPoint": "NCE1 L5-6 不定冠词音素判断；00015「完形补文」冠词与首音素搭配线索。",
-            "extension": "It is an American car, not a Korean car.（注意：an hour / a university 也按音素判断）"
+            "wrongReason": "审题粗心漏看 many 直接抄写原词 student。",
+            "examPoint": "NCE1 L5-6 高频词 student（00015 真题262次）；00015「完形补文」名词变复数送分题。",
+            "extension": "many / several / a lot of + 可数名词复数（students / books / cars）。"
+          }
+        },
+        {
+          "id": "q-l05-order",
+          "type": "order",
+          "stem": "【词块组句】将下列词块排成正确的介绍句：",
+          "zhPrompt": "索菲娅是一名新来的法国学生。",
+          "tokens": [
+            "student.",
+            "a",
+            "Sophie",
+            "new",
+            "is",
+            "French"
+          ],
+          "answerSentence": "Sophie is a new French student.",
+          "hint": "多个形容词修饰同一个名词时，新旧（new）通常放在国籍（French）前面。",
+          "analysis": {
+            "wrongReason": "容易把国籍放前面排成 a French new student，违反英语形容词排序习惯（新旧在国籍之前）。",
+            "examPoint": "NCE1 L5-6 形容词修饰顺序；00015「短文写作」名词短语语序规范。",
+            "extension": "a new Italian car / an old English book。"
           }
         }
       ],
@@ -743,39 +791,55 @@
           }
         },
         {
-          "id": "q-l07-3",
-          "type": "mcq",
-          "stem": "My brother works at a big company as a computer ___ (operate).",
+          "id": "q-l07-tfng",
+          "type": "tfng",
+          "stem": "【阅读判断】根据 Lesson 7 课文：Robert is French and he is a teacher.",
           "options": [
-            "operate",
-            "operation",
-            "operator",
-            "operating"
+            "True (正确)",
+            "False (错误)",
+            "Not Given (未提及)"
           ],
-          "answerIndex": 2,
-          "hint": "前面有 as a（作为一名……），主语是 My brother。这里需要什么词性？描述的是人还是动作？",
+          "answerIndex": 1,
+          "hint": "核对 L7 课文里 Robert 的自我介绍：他的国籍和职业分别是什么？",
           "analysis": {
-            "wrongReason": "容易误选表示抽象动作的名词 operation（操作/手术），而忽略了主语 My brother 指人。",
-            "examPoint": "NCE1 L7-8 职业构词法；00015「完形补文」动词派生指人名词（-or/-er）高频考点。",
-            "extension": "teach → teacher；drive → driver；work → worker；invent → inventor。"
+            "wrongReason": "把 Sophie 和 Robert 的信息张冠李戴；原文中 Robert 是意大利工程师（Italian, engineer），两项均与题干相反。",
+            "examPoint": "NCE1 L7 人物信息定位；00015「阅读判断」人物属性张冠李戴陷阱。",
+            "extension": "Sophie is French and she is a keyboard operator."
           }
         },
         {
-          "id": "q-l07-4",
-          "type": "mcq",
-          "stem": "My father is a careful taxi ___ (drive). He never drives too fast.",
-          "options": [
-            "drive",
-            "driver",
-            "driving",
-            "drove"
+          "id": "q-l07-fill",
+          "type": "fill",
+          "stem": "【完形补文】My father is a careful taxi ___ (drive). He never drives too fast.",
+          "acceptableAnswers": [
+            "driver"
           ],
-          "answerIndex": 1,
-          "hint": "看空格前面：a + careful + ___，这是一个什么结构？主语 My father 是人还是事？",
+          "placeholder": "输入表示职业的名词形式",
+          "hint": "前面有冠词 a 和形容词 careful，且主语 My father 指人，需要将动词 drive 派生为表示“司机”的职业名词。",
           "analysis": {
-            "wrongReason": "容易误填动名词 driving 或动词原形，忘记“冠词 + 形容词 + 名词”的基本语块结构。",
-            "examPoint": "NCE1 L7-8 职业名词派生；00015「完形补文」高频词 driver（真题26次）构词考查。",
-            "extension": "She is a good teacher (teach). / He is a skilled worker (work)."
+            "wrongReason": "容易漏掉词尾 r 或误写为 driving。",
+            "examPoint": "NCE1 L7-8 职业构词后缀 -er；00015「完形补文」动词变指人名词高频考点（driver 真题26次）。",
+            "extension": "drive → driver；teach → teacher；operate → operator。"
+          }
+        },
+        {
+          "id": "q-l07-order",
+          "type": "order",
+          "stem": "【词块组句】将下列词块排成正确的自我介绍句：",
+          "zhPrompt": "我不是老师，我是一名工程师。",
+          "tokens": [
+            "an engineer.",
+            "not",
+            "I'm",
+            "I'm",
+            "a teacher."
+          ],
+          "answerSentence": "I'm not a teacher. I'm an engineer.",
+          "hint": "先排否定句“我不是一名老师”，再排肯定句“我是一名工程师”，注意单数职业名词前各自带着 a 和 an。",
+          "analysis": {
+            "wrongReason": "容易把 not 放错位置或把两个句子顺序颠倒。",
+            "examPoint": "NCE1 L7-8 职业表达与冠词 a/an；00015「短文写作」基本并列句表达。",
+            "extension": "I'm not a nurse. I'm a keyboard operator."
           }
         }
       ],
@@ -979,39 +1043,55 @@
           }
         },
         {
-          "id": "q-l09-3",
-          "type": "mcq",
-          "stem": "That old mechanic isn't lazy. He is always very ___.",
+          "id": "q-l09-tfng",
+          "type": "tfng",
+          "stem": "【阅读判断】根据 Lesson 9 课文：Tony and Emma are both very well today.",
           "options": [
-            "dirty",
-            "busy",
-            "cold",
-            "short"
+            "True (正确)",
+            "False (错误)",
+            "Not Given (未提及)"
           ],
-          "answerIndex": 1,
-          "hint": "前一句用了否定词 isn't 来排除“懒惰的”，后一句需要填入与它语义相对的正面形容词。",
+          "answerIndex": 0,
+          "hint": "回看 L9 课文中间部分：Helen 说 Tony 怎么样？Steven 说 Emma 怎么样？",
           "analysis": {
-            "wrongReason": "如果没抓住上下文的转折/对比逻辑，容易胡乱代入其他形容词。",
-            "examPoint": "NCE1 L9-10 反义形容词配对；00015「填词补文」利用语境反义线索选词。",
-            "extension": "The water isn't hot; it is cold. / The room isn't dirty; it is clean."
+            "wrongReason": "以为原文说 Tony 是 fine、Emma 是 very well 就不算一致，实际上 fine 和 very well 在寒暄语境中均表示“身体很好”。",
+            "examPoint": "NCE1 L9 课文细节；00015「阅读判断」近义替换（fine ≈ very well）选 True。",
+            "extension": "I'm fine. / I'm very well. 都表示近况良好。"
           }
         },
         {
-          "id": "q-l09-4",
-          "type": "mcq",
-          "stem": "— How are your parents today? — They ___ very fine, thank you.",
-          "options": [
-            "is",
-            "am",
-            "are",
-            "be"
+          "id": "q-l09-fill",
+          "type": "fill",
+          "stem": "【完形补文】Look at those two ___ (policeman). They are very tall.",
+          "acceptableAnswers": [
+            "policemen"
           ],
-          "answerIndex": 2,
-          "hint": "主语 They 是单数还是复数？对照 I am / he is，它应该配哪个 be 动词？",
+          "placeholder": "输入 policeman 的复数形式",
+          "hint": "前面的 those two 提示需要复数形式，注意含 man 的合成词变复数是不规则变化（改一个元音字母，不加 s）。",
           "analysis": {
-            "wrongReason": "容易习惯性套用单数答句的 is 或误填原形 be。",
-            "examPoint": "NCE1 L9-10 复数主语系表结构；00015「短文写作」主谓一致基础。",
-            "extension": "How is your father? — He is very well. / How are your friends? — They are fine."
+            "wrongReason": "习惯性直接加 s 写成 policemans。",
+            "examPoint": "NCE1 L9-10 与 L17 衔接的不规则复数；00015「完形补文」不规则名词复数拼写。",
+            "extension": "policeman → policemen；policewoman → policewomen。"
+          }
+        },
+        {
+          "id": "q-l09-order",
+          "type": "order",
+          "stem": "【词块组句】将下列词块排成正确的祈使句与描述句：",
+          "zhPrompt": "看那个年轻的警察，他非常高。",
+          "tokens": [
+            "young policeman.",
+            "He is",
+            "Look at",
+            "very tall.",
+            "that"
+          ],
+          "answerSentence": "Look at that young policeman. He is very tall.",
+          "hint": "先由动词短语 Look at 引导祈使句，再由主语+系动词+形容词构成描述句。",
+          "analysis": {
+            "wrongReason": "容易把 that 放在 young policeman 之后或混淆两句衔接顺序。",
+            "examPoint": "NCE1 L9-10 祈使句 Look at 与系表结构；00015「短文写作」简单句规范。",
+            "extension": "Look at that old mechanic. He is very busy."
           }
         }
       ],
@@ -1186,39 +1266,54 @@
           }
         },
         {
-          "id": "q-l11-3",
-          "type": "mcq",
-          "stem": "My shirt is white. ___ is blue.",
+          "id": "q-l11-tfng",
+          "type": "tfng",
+          "stem": "【阅读判断】根据 Lesson 11 课文：Dave's shirt is white and Tim's shirt is blue.",
           "options": [
-            "Tim",
-            "Tim's",
-            "Tims",
-            "Tim is"
+            "True (正确)",
+            "False (错误)",
+            "Not Given (未提及)"
           ],
           "answerIndex": 1,
-          "hint": "前一句说的是“我的衬衫”。后一句想说的“蓝色的”东西是什么？如果只填一个人名，句子意思会变成什么？",
+          "hint": "回到 L11 课文核对两个人的衬衫颜色：Dave 说自己的衬衫是什么颜色？Tim 的又是什么颜色？",
           "analysis": {
-            "wrongReason": "误选 Tim 会导致语义变成“蒂姆是蓝色的”，忽略了比较对象必须对等（衬衫对衬衫）。",
-            "examPoint": "NCE1 L11-12 名词所有格的独立使用；00015「阅读理解」省略指代还原能力。",
-            "extension": "Her dress is green. Stella's is yellow."
+            "wrongReason": "题干把两个人的颜色恰好调换了（原文 Dave's is blue, Tim's is white），属于 00015 典型的信息互换型 False 题。",
+            "examPoint": "NCE1 L11 课文细节；00015「阅读判断」属性张冠李戴判 False。",
+            "extension": "做阅读判断时建议把人名和对应特征用笔连线核对。"
           }
         },
         {
-          "id": "q-l11-4",
-          "type": "mcq",
-          "stem": "— ___ is that blue tie? — It's my father's.",
-          "options": [
-            "Who",
-            "Whose",
-            "What",
-            "Which"
+          "id": "q-l11-fill",
+          "type": "fill",
+          "stem": "【完形补文】Is this blue blouse your ___ (sister)?",
+          "acceptableAnswers": [
+            "sister's"
           ],
-          "answerIndex": 1,
-          "hint": "这里疑问词直接放在 be 动词前面独立作表语，同样用来询问那条领带的归属权。",
+          "placeholder": "输入名词所有格形式（带 's）",
+          "hint": "句意是“这件蓝色衬衫是你姐姐的吗？”，单数名词表示所属关系时末尾需要加上什么？",
           "analysis": {
-            "wrongReason": "只记住了 Whose + 名词的语序，看到空格后直接跟 is 就误选了 Who 或 What。",
-            "examPoint": "NCE1 L11-12 Whose is this/that ...? 句型；00015 特殊疑问句语序灵活识别。",
-            "extension": "Whose is this blue shirt? = Whose blue shirt is this?"
+            "wrongReason": "容易直接填原词 sister 或漏掉撇号写成复数 sisters。",
+            "examPoint": "NCE1 L11-12 名词所有格；00015「完形补文」名词所有格拼写规范。",
+            "extension": "Tim's shirt / my mother's handbag / my father's tie。"
+          }
+        },
+        {
+          "id": "q-l11-order",
+          "type": "order",
+          "stem": "【词块组句】将下列词块排成正确的特殊疑问句：",
+          "zhPrompt": "那件白色的衬衫是谁的？",
+          "tokens": [
+            "is",
+            "white shirt",
+            "that",
+            "Whose"
+          ],
+          "answerSentence": "Whose is that white shirt?",
+          "hint": "用 Whose 放在句首提问归属，注意本句没有把名词紧跟在 Whose 后面，而是用了 Whose + be + 主语的语序。",
+          "analysis": {
+            "wrongReason": "容易忽略问号或把 is 放到句末排成 Whose that white shirt is。",
+            "examPoint": "NCE1 L11-12 Whose is this/that ...? 倒装语序；00015 特殊疑问句语序。",
+            "extension": "Whose is this blue tie? = Whose blue tie is this?（本答案句末尾标点由系统自动容错）"
           }
         }
       ],
@@ -1409,39 +1504,55 @@
           }
         },
         {
-          "id": "q-l13-3",
-          "type": "mcq",
-          "stem": "Come ___ and see my new carpet! It's very lovely.",
+          "id": "q-l13-tfng",
+          "type": "tfng",
+          "stem": "【阅读判断】根据 Lesson 13 课文：Anna bought her green dress in London yesterday.",
           "options": [
-            "to upstairs",
-            "upstairs",
-            "in upstairs",
-            "at upstairs"
+            "True (正确)",
+            "False (错误)",
+            "Not Given (未提及)"
           ],
-          "answerIndex": 1,
-          "hint": "“到楼上”这个词本身是地点副词，前面需要加介词吗？（类比 go home 的用法）",
+          "answerIndex": 2,
+          "hint": "仔细回想 L13 课文：Anna 有没有告诉 Louise 裙子是在哪里、什么时候买的？",
           "analysis": {
-            "wrongReason": "受中文“去楼上”影响，误在地点副词 upstairs 前加介词 to 或 in。",
-            "examPoint": "NCE1 L13-14 地点副词零介词规则；00015「短文写作」常见介词冗余纠错（如误写 go to home / come to here）。",
-            "extension": "Come upstairs! / Go downstairs! / Come here!（副词前均不加 to）"
+            "wrongReason": "看到陌生时间地点容易下意识选 False，但原文根本没提购买地点和时间，应判 Not Given。",
+            "examPoint": "NCE1 L13 课文细节；00015「阅读判断」无中生有信息判 Not Given。",
+            "extension": "原文未提及购买时间/地点/价格等信息时，一律选 Not Given。"
           }
         },
         {
-          "id": "q-l13-4",
-          "type": "mcq",
-          "stem": "This is a ___ (love) dog. Its colour is white and brown.",
-          "options": [
-            "love",
-            "lovely",
-            "loves",
-            "loved"
+          "id": "q-l13-fill",
+          "type": "fill",
+          "stem": "【完形补文】That is a really ___ (love) hat! I like its green colour.",
+          "acceptableAnswers": [
+            "lovely"
           ],
-          "answerIndex": 1,
-          "hint": "空格位于 a 和 dog 之间，需要什么词性？注意：以 -ly 结尾的词不一定都是副词。",
+          "placeholder": "输入 love 的形容词形式",
+          "hint": "空格在冠词 a 和名词 hat 之间，需要填入表示“可爱的、迷人的”的形容词（由名词加 -ly 构成）。",
           "analysis": {
-            "wrongReason": "误以为 -ly 结尾的一定是副词而避开正确选项，转而误选名词 love 或过去分词 loved。",
-            "examPoint": "NCE1 L13-14 词汇 lovely；00015「完形补文」“名词 + -ly = 形容词”高频构词考点。",
-            "extension": "friend → friendly（友好的）；day → daily（每日的）；love → lovely（可爱的）。"
+            "wrongReason": "容易受思维定势影响不敢填 -ly 结尾的词，误填 love 或 loved。",
+            "examPoint": "NCE1 L13-14 词汇 lovely；00015「完形补文」“名词 + -ly = 形容词”高频考点。",
+            "extension": "friend → friendly；love → lovely；week → weekly。"
+          }
+        },
+        {
+          "id": "q-l13-order",
+          "type": "order",
+          "stem": "【词块组句】将下列词块排成正确的句子：",
+          "zhPrompt": "它是同样的颜色，也是绿色的。",
+          "tokens": [
+            "the same",
+            "It's",
+            "colour.",
+            "green, too.",
+            "It's"
+          ],
+          "answerSentence": "It's the same colour. It's green, too.",
+          "hint": "先排“它是同样的颜色”（记住 same 前必须有 the），再排“它也是绿色的”。",
+          "analysis": {
+            "wrongReason": "容易把两个分句顺序搞混或漏看 the same 的固定组合。",
+            "examPoint": "NCE1 L13-14 the same 固定搭配；00015「短文写作」并列说明句型。",
+            "extension": "My case is the same colour as yours."
           }
         }
       ],
@@ -1632,39 +1743,55 @@
           }
         },
         {
-          "id": "q-l15-3",
-          "type": "mcq",
-          "stem": "Many foreign ___ (tourist) come to visit this old city every year.",
+          "id": "q-l15-tfng",
+          "type": "tfng",
+          "stem": "【阅读判断】根据 Lesson 15 课文：The girls are Danish and their friends are Norwegian.",
           "options": [
-            "tourist",
-            "tourists",
-            "tourist's",
-            "tourists'"
+            "True (正确)",
+            "False (错误)",
+            "Not Given (未提及)"
           ],
-          "answerIndex": 1,
-          "hint": "注意句首限定词 Many 和后面的复数谓语动词 come，提示括号中的可数名词必须使用哪种形式？",
+          "answerIndex": 0,
+          "hint": "核对 L15 海关对话前 4 句：女孩们自己说是哪国人？她们的朋友又是哪国人？",
           "analysis": {
-            "wrongReason": "做题粗心漏看 Many 而保留原形，或误加所有格撇号。",
-            "examPoint": "NCE1 L15-16 可数名词规则复数；00015「完形补文」名词变复数必考题型。",
-            "extension": "The customs officers are very busy today."
+            "wrongReason": "容易把瑞典 Swedish、丹麦 Danish 和挪威 Norwegian 三个北欧国籍记混。",
+            "examPoint": "NCE1 L15 课文细节；00015「阅读判断」多人物国籍信息精准核对。",
+            "extension": "原文：We are Danish. / They are Norwegian. 完全匹配。"
           }
         },
         {
-          "id": "q-l15-4",
-          "type": "mcq",
-          "stem": "— Are your friends Danish? — No, they aren't. ___ are Swedish.",
-          "options": [
-            "We",
-            "You",
-            "They",
-            "Their"
+          "id": "q-l15-fill",
+          "type": "fill",
+          "stem": "【完形补文】Many foreign ___ (tourist) visit this museum every summer.",
+          "acceptableAnswers": [
+            "tourists"
           ],
-          "answerIndex": 2,
-          "hint": "答语前半句已经用了哪个代词指代“你的朋友们”？后半句的主语应该和它保持什么关系？",
+          "placeholder": "输入 tourist 的正确形式",
+          "hint": "句首限定词 Many 和谓语动词原形 visit 都说明主语是复数，直接进行规则复数变化。",
           "analysis": {
-            "wrongReason": "容易受问句中的 your 干扰而误选 We，或误选形容词性物主代词 Their 作主语。",
-            "examPoint": "NCE1 L15-16 人称代词主格回指；00015「填句补文」与「阅读理解」跨句人称一致。",
-            "extension": "Are your friends tourists? — Yes, they are. Their passports are here."
+            "wrongReason": "忘记加复数词尾 s。",
+            "examPoint": "NCE1 L15-16 高频词 tourist（00015 真题25次）；00015「完形补文」名词复数必考项。",
+            "extension": "passport → passports；officer → officers；tourist → tourists。"
+          }
+        },
+        {
+          "id": "q-l15-order",
+          "type": "order",
+          "stem": "【词块组句】将下列词块排成正确的问答句：",
+          "zhPrompt": "这些是你们的箱子吗？不，不是。",
+          "tokens": [
+            "your cases?",
+            "they aren't.",
+            "No,",
+            "Are",
+            "these"
+          ],
+          "answerSentence": "Are these your cases? No, they aren't.",
+          "hint": "先用 Are 提前构成复数一般疑问句，再接否定简略回答（用 they 替代 these）。",
+          "analysis": {
+            "wrongReason": "容易把 these 和 your cases 语序颠倒，或忘记 No, 放在答语开头。",
+            "examPoint": "NCE1 L15-16 复数指示代词问答；00015 基础句型一致性。",
+            "extension": "Are those your passports? Yes, they are."
           }
         }
       ],
@@ -1864,39 +1991,54 @@
           }
         },
         {
-          "id": "q-l17-3",
-          "type": "mcq",
-          "stem": "The company has more than 200 hard-working ___ (employ).",
+          "id": "q-l17-tfng",
+          "type": "tfng",
+          "stem": "【阅读判断】根据 Lesson 17 课文：Michael Baker and Jeremy Short are very hard-working.",
           "options": [
-            "employ",
-            "employer",
-            "employees",
-            "employment"
+            "True (正确)",
+            "False (错误)",
+            "Not Given (未提及)"
           ],
-          "answerIndex": 2,
-          "hint": "看线索：more than 200（数量）和 hard-working（修饰什么？）。employ 有好几个派生词，谁雇人、谁被雇？",
+          "answerIndex": 1,
+          "hint": "回看 L17 课文：Mr. Jackson 评价哪两位员工很勤快？又怎么评价 Michael 和 Jeremy 的？",
           "analysis": {
-            "wrongReason": "容易混淆 employer（雇主）与 employee（雇员），或忘记根据 200 将名词变为复数。",
-            "examPoint": "NCE1 L17-18 词汇 employee；00015「完形补文」词性转换与单复数双重考点。",
-            "extension": "This is Nicola Grey, and this is Claire Taylor. They are very hard-working employees."
+            "wrongReason": "混淆了女员工（hard-working）和男推销员（very lazy），原文明确说 They're very lazy.，与题干相反。",
+            "examPoint": "NCE1 L17 人物特征对比；00015「阅读判断」反义替换判 False。",
+            "extension": "Nicola and Claire are hard-working; Michael and Jeremy are lazy."
           }
         },
         {
-          "id": "q-l17-4",
-          "type": "mcq",
-          "stem": "Those two ___ (woman) over there are our new office assistants.",
-          "options": [
-            "woman",
-            "womans",
-            "women",
-            "womens"
+          "id": "q-l17-fill",
+          "type": "fill",
+          "stem": "【完形补文】The company has over 200 hard-working ___ (employ).",
+          "acceptableAnswers": [
+            "employees"
           ],
-          "answerIndex": 2,
-          "hint": "Those two 说明需要复数。woman 变复数是规则还是不规则？已经变成复数的词还需要再加 s 吗？",
+          "placeholder": "输入表示“员工”的复数名词",
+          "hint": "结合 over 200 和 hard-working，先把动词 employ 变成表示“被雇佣的人（员工）”的名词，再别忘了变复数！",
           "analysis": {
-            "wrongReason": "误选 womans 或 womens 是把规则复数词尾错加在了不规则名词后面。",
-            "examPoint": "NCE1 L17-18 不规则复数 women；00015 超高频词 woman（真题238次）复数拼写考点。",
-            "extension": "Two women teachers / three men doctors（man/woman 作定语修饰复数名词时也要一起变复数）。"
+            "wrongReason": "容易错填成单数 employee，或混淆成 employer（雇主）。",
+            "examPoint": "NCE1 L17-18 高频词 employee（00015 真题29次）；00015「完形补文」派生+复数双考点。",
+            "extension": "employ（雇佣）→ employer（雇主）/ employee（雇员）/ employment（就业）。"
+          }
+        },
+        {
+          "id": "q-l17-order",
+          "type": "order",
+          "stem": "【词块组句】将下列词块排成正确的特殊疑问句：",
+          "zhPrompt": "那些勤快的女士是做什么工作的？",
+          "tokens": [
+            "are",
+            "What",
+            "jobs?",
+            "their"
+          ],
+          "answerSentence": "What are their jobs?",
+          "hint": "复数职业提问结构：疑问词 + 复数 be 动词 + 形容词性物主代词 + 复数名词。",
+          "analysis": {
+            "wrongReason": "容易受陈述语序影响排成 What their jobs are?。",
+            "examPoint": "NCE1 L17-18 复数职业询问句型；00015 特殊疑问句倒装语序。",
+            "extension": "What are their jobs? — They are keyboard operators."
           }
         }
       ],
@@ -2093,39 +2235,54 @@
           }
         },
         {
-          "id": "q-l19-3",
-          "type": "mcq",
-          "stem": "Look! ___ an ice cream man over there.",
+          "id": "q-l19-tfng",
+          "type": "tfng",
+          "stem": "【阅读判断】根据 Lesson 19 课文：The children feel all right after eating the ice creams.",
           "options": [
-            "There have",
-            "There has",
-            "There is",
-            "There are"
+            "True (正确)",
+            "False (错误)",
+            "Not Given (未提及)"
           ],
-          "answerIndex": 2,
-          "hint": "中文“有”在英语里表示“某处存在某物”时用什么句型？再看后面是 an ice cream man，单数还是复数？",
+          "answerIndex": 0,
+          "hint": "查看 L19 课文最后两句：妈妈买了冰淇淋之后再问 Are you all right now?，孩子们怎么回答的？",
           "analysis": {
-            "wrongReason": "受中文“那里有”直译影响，极易误选 There have 或 There has。",
-            "examPoint": "NCE1 L19-20 There be 存在句；00015「短文写作」高频语法雷区排查。",
-            "extension": "There is a big shop near here. / There are two ice creams on the table."
+            "wrongReason": "容易把前面还没买冰淇淋时的 No, we aren't. 当成最终状态，需看完整对话结尾。",
+            "examPoint": "NCE1 L19 情节先后顺序；00015「阅读判断」时间/因果状态变化追踪。",
+            "extension": "阅读长文时，人物状态的前后变化（before / after）是高频设题点。"
           }
         },
         {
-          "id": "q-l19-4",
-          "type": "mcq",
-          "stem": "Those heavy shoes are ___ (dirt). Please clean them.",
-          "options": [
-            "dirt",
-            "dirty",
-            "dirtily",
-            "dirties"
+          "id": "q-l19-fill",
+          "type": "fill",
+          "stem": "【完形补文】Those heavy shoes are very ___ (dirt). Please clean them.",
+          "acceptableAnswers": [
+            "dirty"
           ],
-          "answerIndex": 1,
-          "hint": "空格在 are 后面作表语，需要什么词性？名词 dirt（污垢）可以怎样变形？类比 thirst → thirsty。",
+          "placeholder": "输入 dirt 的形容词形式",
+          "hint": "系动词 are 和程度副词 very 后面需要填形容词作表语，把名词 dirt 加上一个字母即可构成形容词。",
           "analysis": {
-            "wrongReason": "容易保留名词原形 dirt 或误选副词 dirtily，忽略了系动词后接形容词作表语的规则。",
-            "examPoint": "NCE1 L19-20 形容词构词法（dirt → dirty, thirst → thirsty）；00015「完形补文」名词+-y变形容词高频考点。",
-            "extension": "thirst → thirsty（口渴的）；health → healthy（健康的）；luck → lucky（幸运的）。"
+            "wrongReason": "直接照抄名词 dirt，或拼错为 dirtty。",
+            "examPoint": "NCE1 L19-20 构词法 dirt → dirty；00015「完形补文」名词+-y变形容词高频题。",
+            "extension": "dirt → dirty；thirst → thirsty；health → healthy；noise → noisy。"
+          }
+        },
+        {
+          "id": "q-l19-order",
+          "type": "order",
+          "stem": "【词块组句】将下列词块排成正确的存在句：",
+          "zhPrompt": "看！那边有一个卖冰淇淋的人。",
+          "tokens": [
+            "an ice cream man",
+            "There's",
+            "Look!",
+            "over there."
+          ],
+          "answerSentence": "Look! There's an ice cream man over there.",
+          "hint": "先放感叹祈使词 Look!，再用 There be 存在句引出人物，最后放地点状语 over there。",
+          "analysis": {
+            "wrongReason": "容易把地点状语 over there 夹在 There's 和主语中间。",
+            "examPoint": "NCE1 L19-20 There be 存在句语序；00015「短文写作」存在句高频模板。",
+            "extension": "There is a big library near our school."
           }
         }
       ],
@@ -2322,39 +2479,54 @@
           }
         },
         {
-          "id": "q-l21-3",
-          "type": "mcq",
-          "stem": "Please give this book ___ Jane.",
+          "id": "q-l21-tfng",
+          "type": "tfng",
+          "stem": "【阅读判断】根据 Lesson 21 课文：The man wants the red book.",
           "options": [
-            "for",
-            "at",
-            "to",
-            "in"
+            "True (正确)",
+            "False (错误)",
+            "Not Given (未提及)"
           ],
-          "answerIndex": 2,
-          "hint": "当双宾语结构把“物品”提到“接收者”之前时，动词 give 需要搭配哪一个表示方向/对象的介词？",
+          "answerIndex": 0,
+          "hint": "核对 L21 课文第 3 句：No, not that one. The ___ one.",
           "analysis": {
-            "wrongReason": "容易与 buy sth. for sb. 混淆而误选介词 for。",
-            "examPoint": "NCE1 L21-22 双宾语转换；00015「填词补文」与写作中 give sth. to sb. 固定搭配。",
-            "extension": "Give me a pen. = Give a pen to me."
+            "wrongReason": "如果没把 The red one 还原成 The red book，可能不确定是否正确。",
+            "examPoint": "NCE1 L21 代词 one 指代还原；00015「阅读判断」指代替换核对。",
+            "extension": "代词 one 在这里精准替代上文的 book。"
           }
         },
         {
-          "id": "q-l21-4",
-          "type": "mcq",
-          "stem": "— Which knife do you want? — The ___ one on the plate, not the blunt one.",
-          "options": [
-            "empty",
-            "sharp",
-            "heavy",
-            "full"
+          "id": "q-l21-fill",
+          "type": "fill",
+          "stem": "【完形补文】Give ___ (he) a sharp knife, please. He needs it.",
+          "acceptableAnswers": [
+            "him"
           ],
-          "answerIndex": 1,
-          "hint": "抓住后半句的对比线索 not the blunt one。blunt 是什么意思？四个选项里哪个和它构成反义对？",
+          "placeholder": "输入 he 的正确宾格形式",
+          "hint": "空格紧跟在及物动词 Give 后面作间接宾语，需要把括号里的主格人称代词变成宾格。",
           "analysis": {
-            "wrongReason": "若不认识 blunt（钝的）就容易靠蒙乱选 empty 或 full。",
-            "examPoint": "NCE1 L21-22 反义形容词配对（sharp/blunt, empty/full, large/little）；00015「填词补文」语境反义推理。",
-            "extension": "Give me a full bottle, not an empty one. / Give me a large box, not a little one."
+            "wrongReason": "直接填主格 he 或误填物主代词 his。",
+            "examPoint": "NCE1 L21-22 双宾语宾格；00015「完形补文」人称代词主宾格转换。",
+            "extension": "I → me；he → him；she → her；we → us；they → them。"
+          }
+        },
+        {
+          "id": "q-l21-order",
+          "type": "order",
+          "stem": "【词块组句】将下列词块排成正确的双宾语祈使句：",
+          "zhPrompt": "简，请给我递一本书。",
+          "tokens": [
+            "a book",
+            "me",
+            "please, Jane.",
+            "Give"
+          ],
+          "answerSentence": "Give me a book please, Jane.",
+          "hint": "祈使句动词原形放句首，接着是“人（宾格）+ 物（直接宾语）”，最后放礼貌用语和称呼。",
+          "analysis": {
+            "wrongReason": "容易把 a book 放到 me 前面却忘了加介词 to。",
+            "examPoint": "NCE1 L21-22 Give sb. sth. 双宾语结构；00015「短文写作」常用动词句型。",
+            "extension": "Give me a clean cup, please. = Give a clean cup to me, please."
           }
         }
       ],
@@ -2518,39 +2690,53 @@
           }
         },
         {
-          "id": "q-l23-3",
-          "type": "mcq",
-          "stem": "Please give me the newspapers ___ the dressing table.",
+          "id": "q-l23-tfng",
+          "type": "tfng",
+          "stem": "【阅读判断】根据 Lesson 23 课文：The glasses the man wants are on the table.",
           "options": [
-            "at",
-            "to",
-            "on",
-            "of"
+            "True (正确)",
+            "False (错误)",
+            "Not Given (未提及)"
           ],
-          "answerIndex": 2,
-          "hint": "想象报纸放在梳妆台上的样子：是贴着台面、在某个点，还是在内部？哪个介词描述这种位置关系？",
+          "answerIndex": 1,
+          "hint": "回看 L23 课文第 3 句：男士要的那几只玻璃杯具体放在哪里？",
           "analysis": {
-            "wrongReason": "混淆介词 on（表面之上）与 at（某一点）或 of（……的）。",
-            "examPoint": "NCE1 L23-24 介词短语作后置定语；00015「阅读选择」与「填词补文」介词搭配。",
-            "extension": "The plates on the cooker are clean. / The shoes on the floor are mine."
+            "wrongReason": "看漏地点名词，原文说的是 The ones on the shelf（在架子上），而非 on the table（在桌子上），应判 False。",
+            "examPoint": "NCE1 L23 地点细节核对；00015「阅读判断」偷换细节名词陷阱。",
+            "extension": "on the shelf / on the desk / on the floor 需精准对应。"
           }
         },
         {
-          "id": "q-l23-4",
-          "type": "mcq",
-          "stem": "Give ___ some clean plates, please. We need them for dinner.",
-          "options": [
-            "we",
-            "our",
-            "us",
-            "ours"
+          "id": "q-l23-fill",
+          "type": "fill",
+          "stem": "【完形补文】There are many English magazines on these ___ (shelf).",
+          "acceptableAnswers": [
+            "shelves"
           ],
-          "answerIndex": 2,
-          "hint": "后一句的主语 We 提示了动作的接收对象，再看空格紧跟在及物动词 Give 后面，应选用哪种代词格？",
+          "placeholder": "输入 shelf 的复数形式",
+          "hint": "前面的 these 提示要用复数；回忆一下以 f 结尾的常见名词（如 shelf, knife, leaf）变复数的特殊拼写规则。",
           "analysis": {
-            "wrongReason": "容易受后句主语 We 影响误选主格 we，或误用物主代词 our / ours。",
-            "examPoint": "NCE1 L23-24 动词后接第一人称复数宾格；00015「完形补文」代词格转换。",
-            "extension": "Give them some cups. They need them for tea."
+            "wrongReason": "容易直接加 s 误拼成 shelfs。",
+            "examPoint": "NCE1 L23-24 特殊复数变化；00015「完形补文」f/fe 变 ves 高频拼写考点。",
+            "extension": "shelf → shelves；knife → knives；wife → wives；leaf → leaves。"
+          }
+        },
+        {
+          "id": "q-l23-order",
+          "type": "order",
+          "stem": "【词块组句】将下列词块排成正确的后置定语短语：",
+          "zhPrompt": "架子上的那几只（玻璃杯）。",
+          "tokens": [
+            "on",
+            "The ones",
+            "the shelf."
+          ],
+          "answerSentence": "The ones on the shelf.",
+          "hint": "英语中地点介词短语作定语时，必须放在被修饰词（The ones）的后面，与中文语序相反。",
+          "analysis": {
+            "wrongReason": "受中文“架子上的那些”影响，误把 on the shelf 放在 The ones 前面。",
+            "examPoint": "NCE1 L23-24 介词短语作后置定语；00015「阅读理解」与写作核心语序差异。",
+            "extension": "The books on the desk / The students in the classroom。"
           }
         }
       ],
@@ -2711,39 +2897,55 @@
           }
         },
         {
-          "id": "q-l25-3",
-          "type": "mcq",
-          "stem": "— Where is the clean cup? — ___ on the table.",
+          "id": "q-l25-tfng",
+          "type": "tfng",
+          "stem": "【阅读判断】根据 Lesson 25 课文：Mrs. Smith's kitchen is very large.",
           "options": [
-            "It's",
-            "There's",
-            "They're",
-            "Is it"
+            "True (正确)",
+            "False (错误)",
+            "Not Given (未提及)"
           ],
-          "answerIndex": 0,
-          "hint": "问句问的是“那只干净的杯子在哪”——杯子是已知的。对比“It's on the table”和“There's a cup on the table”，哪个表示已知物的位置？",
+          "answerIndex": 1,
+          "hint": "回忆 L25 课文第一句话：史密斯夫人的厨房是大还是小？（不要和 L27 的客厅混淆！）",
           "analysis": {
-            "wrongReason": "容易混淆 It is on the table（指代已知物的位置）与 There is a cup on the table（客观存在某物）。",
-            "examPoint": "NCE1 L25-26 Where is it? 问答辨析；00015 基础句型 It is 与 There is 的区别。",
-            "extension": "Where is the electric cooker? — It is on the left."
+            "wrongReason": "容易与 L27 客厅（living room is large）混淆；L25 原文第一句明确写着 Mrs. Smith's kitchen is small.。",
+            "examPoint": "NCE1 L25 课文首句主旨；00015「阅读判断」反义形容词替换判 False。",
+            "extension": "kitchen is small（L25）vs. living room is large（L27）。"
           }
         },
         {
-          "id": "q-l25-4",
-          "type": "mcq",
-          "stem": "There is ___ electric cooker and ___ refrigerator in Mrs. Smith's kitchen.",
-          "options": [
-            "a; a",
-            "an; an",
-            "an; a",
-            "a; an"
+          "id": "q-l25-fill",
+          "type": "fill",
+          "stem": "【完形补文】There is a bottle on the table. ___ bottle is empty.",
+          "acceptableAnswers": [
+            "The",
+            "the"
           ],
-          "answerIndex": 2,
-          "hint": "把 electric 和 refrigerator 大声读出来，注意听第一个音是元音还是辅音。",
+          "placeholder": "输入正确的冠词（首字母大写）",
+          "hint": "瓶子在前一句已经首次提到过了，后一句再次特指刚才那个瓶子，句首应该用哪个定冠词？",
           "analysis": {
-            "wrongReason": "容易忽略 electric 的元音音素开头而随手填 a。",
-            "examPoint": "NCE1 L25-26 不定冠词 a/an 与 There is 搭配；00015 基础写作冠词准确率。",
-            "extension": "There is an empty bottle and a full cup on the table."
+            "wrongReason": "容易重复填写不定冠词 A，忽略了二次提及必须换定冠词 the 的规则。",
+            "examPoint": "NCE1 L25-26 冠词回指规则；00015「填句补文」冠词衔接核心线索。",
+            "extension": "a table → The table；an electric cooker → The cooker。"
+          }
+        },
+        {
+          "id": "q-l25-order",
+          "type": "order",
+          "stem": "【词块组句】将下列词块排成正确的空间描写句：",
+          "zhPrompt": "房间的中央有一张桌子。",
+          "tokens": [
+            "in the middle of",
+            "a table",
+            "There is",
+            "the room."
+          ],
+          "answerSentence": "There is a table in the middle of the room.",
+          "hint": "先用 There is 引出物体 a table，再用固定方位短语 in the middle of + 地点放在句尾。",
+          "analysis": {
+            "wrongReason": "受中文“在房间中央有一张桌子”语序影响，容易把地点短语强行塞在句首。",
+            "examPoint": "NCE1 L25-26 There is + 方位短语；00015「短文写作」地道英文空间句型。",
+            "extension": "There is a clean cup on the table."
           }
         }
       ],
@@ -2919,39 +3121,53 @@
           }
         },
         {
-          "id": "q-l27-3",
-          "type": "mcq",
-          "stem": "— Where ___ your trousers? — ___ on the bed.",
+          "id": "q-l27-tfng",
+          "type": "tfng",
+          "stem": "【阅读判断】根据 Lesson 27 课文：The pictures in Mrs. Smith's living room are very old.",
           "options": [
-            "is; It's",
-            "are; They're",
-            "is; They're",
-            "are; It's"
+            "True (正确)",
+            "False (错误)",
+            "Not Given (未提及)"
           ],
-          "answerIndex": 1,
-          "hint": "trousers 在英语里是单数名词还是复数名词？它是由几部分组成的？类比 glasses（眼镜）。",
+          "answerIndex": 2,
+          "hint": "回到 L27 课文最后一句核对：原文只交代了画在哪里，有没有说这些画很旧？",
           "analysis": {
-            "wrongReason": "受中文“一条裤子”单数思维影响，误把 trousers 当作单数配 is 和 It's。",
-            "examPoint": "NCE1 L27-28 固有复数名词 trousers；00015 主谓一致与代词指代易错点。",
-            "extension": "My glasses are on the desk. Where are yours?（眼镜 glasses 同理用复数）"
+            "wrongReason": "原文只说 The pictures are on the wall.，完全未提及画的新旧年代，应判 Not Given。",
+            "examPoint": "NCE1 L27 课文细节；00015「阅读判断」Not Given 精准识别。",
+            "extension": "不要用生活常识替作者脑补原文没有写过的形容词。"
           }
         },
         {
-          "id": "q-l27-4",
-          "type": "mcq",
-          "stem": "— ___ there any armchairs in the living room? — Yes, there are two near the window.",
-          "options": [
-            "Is",
-            "Are",
-            "Do",
-            "Have"
+          "id": "q-l27-fill",
+          "type": "fill",
+          "stem": "【完形补文】There aren't ___ (some) newspapers on the stereo.",
+          "acceptableAnswers": [
+            "any"
           ],
-          "answerIndex": 1,
-          "hint": "这是 There be 存在句的一般疑问句，句首应该放什么词？再看后面的 armchairs 是单数还是复数。",
+          "placeholder": "输入适合否定句的限定词",
+          "hint": "注意句中的否定形式 aren't，在否定句和一般疑问句中，表示“一些”的 some 通常要变成哪个词？",
           "analysis": {
-            "wrongReason": "误选助动词 Do 或 Have，或未看清复数名词 armchairs 而误选单数 Is。",
-            "examPoint": "NCE1 L27-28 There be 一般疑问句；00015 基础语法存在句倒装与数的一致。",
-            "extension": "Is there a stereo in the room? — No, there isn't."
+            "wrongReason": "忽略否定词 aren't 而保留 some。",
+            "examPoint": "NCE1 L27-28 some 与 any 转换；00015 基础语法限定词辨析。",
+            "extension": "There are some books... → There aren't any books... / Are there any books...?"
+          }
+        },
+        {
+          "id": "q-l27-order",
+          "type": "order",
+          "stem": "【词块组句】将下列词块排成正确的复数存在句：",
+          "zhPrompt": "电视机上放着一些杂志。",
+          "tokens": [
+            "on the television.",
+            "There are",
+            "some magazines"
+          ],
+          "answerSentence": "There are some magazines on the television.",
+          "hint": "先用复数存在句型 There are，紧跟复数名词短语，最后交代地点位置。",
+          "analysis": {
+            "wrongReason": "容易把地点短语前置或拆分 some magazines。",
+            "examPoint": "NCE1 L27-28 There are 复数存在句；00015「短文写作」存在句基础结构。",
+            "extension": "There are some pictures on the wall. / There are some books on the stereo."
           }
         }
       ],
@@ -3126,39 +3342,55 @@
           }
         },
         {
-          "id": "q-l29-3",
-          "type": "mcq",
-          "stem": "Amy's clothes are everywhere on the floor. Her bedroom is really ___ (tidy).",
+          "id": "q-l29-tfng",
+          "type": "tfng",
+          "stem": "【阅读判断】根据 Lesson 29 课文：Amy must open the window and air the bedroom.",
           "options": [
-            "tidy",
-            "untidy",
-            "tidily",
-            "tidiness"
+            "True (正确)",
+            "False (错误)",
+            "Not Given (未提及)"
           ],
-          "answerIndex": 1,
-          "hint": "前一句说衣服扔得满地都是，房间是什么状态？和括号里 tidy 的意思一样还是相反？英语里可以怎样表达“相反”？",
+          "answerIndex": 0,
+          "hint": "核对 L29 课文第 4 句：史密斯夫人让 Amy 做的第一件整理事项是什么？",
           "analysis": {
-            "wrongReason": "只看语法（be 动词后填形容词）而忽略了上下文语义转折，误填原词 tidy。",
-            "examPoint": "NCE1 L29-30 否定前缀 un-；00015「完形补文」反义词派生高频陷阱（happy → unhappy, tidy → untidy）。",
-            "extension": "Open the window to air the room.（注意 air 此处为名词活用作动词，意为“使通风”）"
+            "wrongReason": "把课文里的祈使句 Open the window and air the room. 换成了 Amy must ... 的转述形式，语义完全一致，应选 True。",
+            "examPoint": "NCE1 L29 祈使句与 must 同义转述；00015「阅读判断」句式改写选 True。",
+            "extension": "原文的命令/建议句在阅读判断中常改写为 must / should 句型。"
           }
         },
         {
-          "id": "q-l29-4",
-          "type": "mcq",
-          "stem": "You must ___ (sharp) these pencils before the exam starts.",
-          "options": [
-            "sharp",
-            "sharpen",
-            "sharply",
-            "sharpness"
+          "id": "q-l29-fill",
+          "type": "fill",
+          "stem": "【完形补文】You must ___ (sharp) these pencils before the exam starts.",
+          "acceptableAnswers": [
+            "sharpen"
           ],
-          "answerIndex": 1,
-          "hint": "must 后面要接什么形式的动词？sharp 本身是什么词性？想一想英语里哪个后缀能把形容词变成动词。",
+          "placeholder": "输入 sharp 的动词形式",
+          "hint": "情态动词 must 后面必须接动词原形；把形容词 sharp 加上常见动词后缀 -en，表示“把……削尖”。",
           "analysis": {
-            "wrongReason": "容易误保留形容词原形 sharp 或误选副词 sharply，忽略了 must 后缺谓语动词。",
-            "examPoint": "NCE1 L29-30 词汇 sharpen；00015「完形补文」“形容词 + -en = 动词”经典构词考点。",
-            "extension": "short → shorten（缩短）；wide → widen（加宽）；broad → broaden（拓宽）。"
+            "wrongReason": "容易保留形容词 sharp 或误填副词 sharply。",
+            "examPoint": "NCE1 L29-30 动词 sharpen；00015「完形补文」形容词+-en变动词经典考点。",
+            "extension": "sharp → sharpen；wide → widen；short → shorten；deep → deepen。"
+          }
+        },
+        {
+          "id": "q-l29-order",
+          "type": "order",
+          "stem": "【词块组句】将下列词块排成正确的情态动词疑问句：",
+          "zhPrompt": "史密斯夫人，我必须做什么？",
+          "tokens": [
+            "must",
+            "What",
+            "do,",
+            "I",
+            "Mrs. Smith?"
+          ],
+          "answerSentence": "What must I do, Mrs. Smith?",
+          "hint": "特殊疑问词放句首，接着把情态动词提前到主语前面，然后紧跟动词原形，最后放称呼。",
+          "analysis": {
+            "wrongReason": "容易排成 What I must do（忘记把情态动词 must 提到主语 I 之前）。",
+            "examPoint": "NCE1 L29-30 情态动词 must 特殊疑问句语序；00015「短文写作」情态动词规范。",
+            "extension": "What must we do to protect the environment?"
           }
         }
       ],

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nce1-00015-workbench-v4';
+const CACHE_NAME = 'nce1-00015-workbench-v5';
 const SHELL_ASSETS = [
   './',
   './index.html',

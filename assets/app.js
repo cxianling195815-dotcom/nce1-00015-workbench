@@ -4,6 +4,12 @@ const THEME_KEY = 'nce1_00015_theme_v1';
 const LETTERS = ['A', 'B', 'C', 'D'];
 const DEFAULT_TIMER_SECONDS = 30 * 60;
 const EBBINGHAUS_INTERVALS = [1, 2, 4, 7, 15, 30]; // days after initial learning
+const QUIZ_TYPE_META = {
+  mcq: { label: '四选一 · 语法/阅读', short: '选择题' },
+  tfng: { label: '阅读判断 · T/F/NG', short: '判断题' },
+  fill: { label: '完形补文 · 词形填空', short: '填空题' },
+  order: { label: '短文写作 · 连词成句', short: '连词成句' }
+};
 
 const defaultProgressState = () => ({
   activeTab: 'study',
@@ -375,8 +381,28 @@ function validateStagePayload(data) {
       return `单元 ${u.id} 的 reading.lines 必须为非空数组`;
     }
     for (const q of u.quizzes) {
-      if (!q.id || !q.stem || !Array.isArray(q.options) || q.options.length !== 4 || typeof q.answerIndex !== 'number' || !q.analysis) {
-        return `单元 ${u.id} 中存在不符合契约的题目（需 4 个 options、answerIndex 及 analysis）`;
+      if (!q.id || !q.stem || !q.analysis) {
+        return `单元 ${u.id} 中存在缺少 id/stem/analysis 的题目`;
+      }
+      const qType = q.type || 'mcq';
+      if (qType === 'mcq') {
+        if (!Array.isArray(q.options) || q.options.length !== 4 || typeof q.answerIndex !== 'number' || q.answerIndex < 0 || q.answerIndex > 3) {
+          return `单元 ${u.id} 选择题 ${q.id} 需包含 4 个 options 与合法 answerIndex`;
+        }
+      } else if (qType === 'tfng') {
+        if (!Array.isArray(q.options) || q.options.length !== 3 || typeof q.answerIndex !== 'number' || q.answerIndex < 0 || q.answerIndex > 2) {
+          return `单元 ${u.id} 判断题 ${q.id} 需包含 3 个 options 与合法 answerIndex`;
+        }
+      } else if (qType === 'fill') {
+        if (!Array.isArray(q.acceptableAnswers) || q.acceptableAnswers.length === 0) {
+          return `单元 ${u.id} 填空题 ${q.id} 需包含非空 acceptableAnswers 数组`;
+        }
+      } else if (qType === 'order') {
+        if (!Array.isArray(q.tokens) || q.tokens.length < 2 || typeof q.answerSentence !== 'string' || !q.answerSentence.trim()) {
+          return `单元 ${u.id} 连词成句 ${q.id} 需包含 tokens 与 answerSentence`;
+        }
+      } else {
+        return `单元 ${u.id} 题目 ${q.id} 的题型 ${qType} 不受支持`;
       }
     }
   }
@@ -986,16 +1012,107 @@ function renderStudy() {
 }
 
 /* ==================== TAB 2: 随堂小测 ==================== */
-function logMistakeFromQuiz(unit, quiz, userIndex) {
+function getQuizType(quiz) {
+  return quiz?.type || 'mcq';
+}
+
+function normalizeFillText(str) {
+  return String(str ?? '').trim().replace(/\s+/g, ' ').toLowerCase();
+}
+
+function normalizeOrderText(str) {
+  return String(str ?? '')
+    .trim()
+    .replace(/[.,?!]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+}
+
+function getDefaultAttempt(existing) {
+  return {
+    selectedIndex: null,
+    textInput: '',
+    selectedTokenIndices: [],
+    submitted: false,
+    isCorrect: false,
+    hintShown: false,
+    ...(existing || {})
+  };
+}
+
+function canSubmitQuiz(quiz, attempt) {
+  const qType = getQuizType(quiz);
+  if (qType === 'mcq' || qType === 'tfng') {
+    return attempt.selectedIndex !== null && attempt.selectedIndex !== undefined;
+  }
+  if (qType === 'fill') {
+    return Boolean((attempt.textInput || '').trim());
+  }
+  if (qType === 'order') {
+    return Array.isArray(attempt.selectedTokenIndices) && attempt.selectedTokenIndices.length === quiz.tokens.length;
+  }
+  return false;
+}
+
+function evaluateQuizAttempt(quiz, attempt) {
+  const qType = getQuizType(quiz);
+  if (qType === 'mcq' || qType === 'tfng') {
+    return attempt.selectedIndex === quiz.answerIndex;
+  }
+  if (qType === 'fill') {
+    const userVal = normalizeFillText(attempt.textInput);
+    return (quiz.acceptableAnswers || []).some((ans) => normalizeFillText(ans) === userVal);
+  }
+  if (qType === 'order') {
+    const assembled = (attempt.selectedTokenIndices || []).map((idx) => quiz.tokens[idx]).join(' ');
+    return normalizeOrderText(assembled) === normalizeOrderText(quiz.answerSentence);
+  }
+  return false;
+}
+
+function formatAttemptSummary(quiz, attempt) {
+  const qType = getQuizType(quiz);
+  if (qType === 'mcq') {
+    return {
+      userAnswerText: `${LETTERS[attempt.selectedIndex] || '?'}. ${quiz.options?.[attempt.selectedIndex] ?? ''}`,
+      correctAnswerText: `${LETTERS[quiz.answerIndex] || '?'}. ${quiz.options?.[quiz.answerIndex] ?? ''}`
+    };
+  }
+  if (qType === 'tfng') {
+    return {
+      userAnswerText: quiz.options?.[attempt.selectedIndex] ?? '',
+      correctAnswerText: quiz.options?.[quiz.answerIndex] ?? ''
+    };
+  }
+  if (qType === 'fill') {
+    return {
+      userAnswerText: (attempt.textInput || '').trim() || '（未作答）',
+      correctAnswerText: (quiz.acceptableAnswers || []).join(' / ')
+    };
+  }
+  const assembled = (attempt.selectedTokenIndices || []).map((idx) => quiz.tokens[idx]).join(' ');
+  return {
+    userAnswerText: assembled || '（未拼句）',
+    correctAnswerText: quiz.answerSentence || ''
+  };
+}
+
+function logMistakeFromQuiz(unit, quiz, attempt) {
+  const qType = getQuizType(quiz);
+  const { userAnswerText, correctAnswerText } = formatAttemptSummary(quiz, attempt);
   const existingIdx = state.mistakes.findIndex((m) => m.id === quiz.id);
   const record = {
     id: quiz.id,
+    type: qType,
     unitId: unit.id,
     unitTitle: unit.title,
     stem: quiz.stem,
-    options: quiz.options,
-    userIndex,
-    answerIndex: quiz.answerIndex,
+    options: quiz.options || null,
+    userIndex: attempt.selectedIndex ?? null,
+    answerIndex: quiz.answerIndex ?? null,
+    userAnswerText,
+    correctAnswerText,
     analysis: quiz.analysis,
     status: 'pending',
     updatedAt: new Date().toISOString()
@@ -1005,6 +1122,146 @@ function logMistakeFromQuiz(unit, quiz, userIndex) {
   } else {
     state.mistakes.unshift(record);
   }
+}
+
+function renderQuizBody(quiz, attempt) {
+  const qType = getQuizType(quiz);
+  const qidEsc = escapeHtml(quiz.id);
+
+  if (qType === 'mcq') {
+    return `
+      <div class="options-list">
+        ${quiz.options
+          .map((opt, oIdx) => {
+            let cls = 'option-btn';
+            if (attempt.submitted) {
+              if (oIdx === quiz.answerIndex) cls += ' correct';
+              else if (oIdx === attempt.selectedIndex && oIdx !== quiz.answerIndex) cls += ' wrong';
+            } else if (oIdx === attempt.selectedIndex) {
+              cls += ' selected';
+            }
+            return `
+              <button type="button" class="${cls}" data-action="select" data-quiz-id="${qidEsc}" data-opt-idx="${oIdx}" ${attempt.submitted ? 'disabled' : ''}>
+                <span class="option-letter">${LETTERS[oIdx]}</span>
+                <span>${escapeHtml(opt)}</span>
+              </button>
+            `;
+          })
+          .join('')}
+      </div>
+    `;
+  }
+
+  if (qType === 'tfng') {
+    return `
+      <div class="tfng-grid">
+        ${quiz.options
+          .map((opt, oIdx) => {
+            let cls = 'tfng-btn';
+            if (attempt.submitted) {
+              if (oIdx === quiz.answerIndex) cls += ' correct';
+              else if (oIdx === attempt.selectedIndex && oIdx !== quiz.answerIndex) cls += ' wrong';
+            } else if (oIdx === attempt.selectedIndex) {
+              cls += ' selected';
+            }
+            const parts = String(opt).match(/^(.+?)\s*[（(](.+?)[)）]$/);
+            const labelHtml = parts
+              ? `<span>${escapeHtml(parts[1])}</span><span style="font-size:11px;font-weight:500;opacity:0.85;">${escapeHtml(parts[2])}</span>`
+              : `<span>${escapeHtml(opt)}</span>`;
+            return `
+              <button type="button" class="${cls}" data-action="select" data-quiz-id="${qidEsc}" data-opt-idx="${oIdx}" ${attempt.submitted ? 'disabled' : ''}>
+                ${labelHtml}
+              </button>
+            `;
+          })
+          .join('')}
+      </div>
+    `;
+  }
+
+  if (qType === 'fill') {
+    let inputCls = 'fill-input';
+    if (attempt.submitted) inputCls += attempt.isCorrect ? ' correct' : ' wrong';
+    return `
+      <div class="fill-wrap">
+        <input
+          type="text"
+          class="${inputCls}"
+          data-fill-input="${qidEsc}"
+          value="${escapeHtml(attempt.textInput || '')}"
+          placeholder="${escapeHtml(quiz.placeholder || '请输入英文单词或词形变化...')}"
+          autocomplete="off"
+          autocapitalize="none"
+          spellcheck="false"
+          ${attempt.submitted ? 'disabled' : ''}
+        />
+        ${
+          attempt.submitted && !attempt.isCorrect
+            ? `<div class="fill-answer-bar">标准答案：${escapeHtml((quiz.acceptableAnswers || []).join(' / '))}</div>`
+            : ''
+        }
+      </div>
+    `;
+  }
+
+  // order: tap-to-order word chips
+  const chosen = Array.isArray(attempt.selectedTokenIndices) ? attempt.selectedTokenIndices : [];
+  let zoneCls = 'order-zone';
+  if (attempt.submitted) zoneCls += attempt.isCorrect ? ' correct' : ' wrong';
+  return `
+    ${quiz.zhPrompt ? `<p class="order-zh">中文提示：${escapeHtml(quiz.zhPrompt)}</p>` : ''}
+    <div class="${zoneCls}">
+      ${
+        chosen.length === 0
+          ? `<span class="muted-text" style="font-size:13px;margin:0;">依次点击下方词块拼出完整句子</span>`
+          : chosen
+              .map(
+                (tokIdx, pos) => `
+                <button type="button" class="order-chip placed" data-action="remove-token" data-quiz-id="${qidEsc}" data-pos="${pos}" ${attempt.submitted ? 'disabled' : ''}>
+                  ${escapeHtml(quiz.tokens[tokIdx])}
+                </button>
+              `
+              )
+              .join('')
+      }
+    </div>
+    <div class="order-bank">
+      ${quiz.tokens
+        .map((tok, tokIdx) => {
+          const isUsed = chosen.includes(tokIdx);
+          return `
+            <button type="button" class="order-chip ${isUsed ? 'used' : ''}" data-action="add-token" data-quiz-id="${qidEsc}" data-token-idx="${tokIdx}" ${isUsed || attempt.submitted ? 'disabled' : ''}>
+              ${escapeHtml(tok)}
+            </button>
+          `;
+        })
+        .join('')}
+    </div>
+    ${
+      attempt.submitted && !attempt.isCorrect
+        ? `<div class="fill-answer-bar" style="margin:-4px 0 12px;">参考句型：${escapeHtml(quiz.answerSentence)}</div>`
+        : ''
+    }
+  `;
+}
+
+function submitQuizById(unit, qid) {
+  const quiz = unit.quizzes.find((q) => q.id === qid);
+  if (!quiz) return;
+  const cur = getDefaultAttempt(state.quizAttempts[qid]);
+  if (cur.submitted || !canSubmitQuiz(quiz, cur)) return;
+
+  cur.submitted = true;
+  cur.isCorrect = evaluateQuizAttempt(quiz, cur);
+  if (!cur.isCorrect) {
+    logMistakeFromQuiz(unit, quiz, cur);
+    showToast('答错了，已自动收入错题本');
+  } else {
+    showToast('回答正确！继续保持');
+  }
+  state.quizAttempts[qid] = cur;
+  saveState();
+  renderQuiz();
 }
 
 function renderQuiz() {
@@ -1018,8 +1275,8 @@ function renderQuiz() {
     <div class="card">
       <div class="section-header" style="margin-bottom:4px;">
         <div>
-          <h2 class="section-title">${escapeHtml(unit.id)} 随堂小测（苏格拉底引导）</h2>
-          <p class="muted-text">先想思路或点「思路提示」，提交后再看错因分析与 00015 考点定位。</p>
+          <h2 class="section-title">${escapeHtml(unit.id)} 随堂小测（00015 多题型）</h2>
+          <p class="muted-text">覆盖四选一、阅读判断 T/F/NG、完形补文填空与连词成句；先想思路，提交后再看错因。</p>
         </div>
         <button type="button" class="btn btn-secondary btn-sm" id="resetUnitQuizBtn">重做本单元</button>
       </div>
@@ -1031,17 +1288,18 @@ function renderQuiz() {
 
     ${unit.quizzes
       .map((quiz, qIdx) => {
-        const attempt = state.quizAttempts[quiz.id] || {
-          selectedIndex: null,
-          submitted: false,
-          isCorrect: false,
-          hintShown: false
-        };
+        const qType = getQuizType(quiz);
+        const typeLabel = QUIZ_TYPE_META[qType]?.label || '随堂测';
+        const attempt = getDefaultAttempt(state.quizAttempts[quiz.id]);
+        const ready = canSubmitQuiz(quiz, attempt);
 
         return `
           <div class="card" data-quiz-id="${escapeHtml(quiz.id)}">
             <div class="section-header" style="margin-bottom:4px;">
-              <span class="pill pill-neutral">第 ${qIdx + 1} 题 / 共 ${unit.quizzes.length} 题</span>
+              <div class="quiz-meta-left">
+                <span class="pill pill-neutral">第 ${qIdx + 1}/${unit.quizzes.length} 题</span>
+                <span class="pill pill-type">${escapeHtml(typeLabel)}</span>
+              </div>
               ${
                 attempt.submitted
                   ? `<span class="pill ${attempt.isCorrect ? 'pill-success' : 'pill-danger'}">${attempt.isCorrect ? '回答正确' : '已记入错题本'}</span>`
@@ -1049,33 +1307,20 @@ function renderQuiz() {
               }
             </div>
             <p class="quiz-stem">${escapeHtml(quiz.stem)}</p>
-            <div class="options-list">
-              ${quiz.options
-                .map((opt, oIdx) => {
-                  let cls = 'option-btn';
-                  if (attempt.submitted) {
-                    if (oIdx === quiz.answerIndex) cls += ' correct';
-                    else if (oIdx === attempt.selectedIndex && oIdx !== quiz.answerIndex) cls += ' wrong';
-                  } else if (oIdx === attempt.selectedIndex) {
-                    cls += ' selected';
-                  }
-                  return `
-                    <button type="button" class="${cls}" data-action="select" data-quiz-id="${escapeHtml(quiz.id)}" data-opt-idx="${oIdx}" ${attempt.submitted ? 'disabled' : ''}>
-                      <span class="option-letter">${LETTERS[oIdx]}</span>
-                      <span>${escapeHtml(opt)}</span>
-                    </button>
-                  `;
-                })
-                .join('')}
-            </div>
+            ${renderQuizBody(quiz, attempt)}
 
             <div class="btn-row">
               <button type="button" class="btn btn-secondary btn-sm" data-action="hint" data-quiz-id="${escapeHtml(quiz.id)}">
                 💡 ${attempt.hintShown ? '收起思路提示' : '思路提示'}
               </button>
               ${
+                qType === 'order' && !attempt.submitted && attempt.selectedTokenIndices.length > 0
+                  ? `<button type="button" class="btn btn-ghost btn-sm" data-action="clear-order" data-quiz-id="${escapeHtml(quiz.id)}">清空重排</button>`
+                  : ''
+              }
+              ${
                 !attempt.submitted
-                  ? `<button type="button" class="btn btn-primary btn-sm" data-action="submit" data-quiz-id="${escapeHtml(quiz.id)}" ${attempt.selectedIndex === null ? 'disabled' : ''}>核对答案</button>`
+                  ? `<button type="button" class="btn btn-primary btn-sm" data-action="submit" data-quiz-id="${escapeHtml(quiz.id)}" ${ready ? '' : 'disabled'}>核对答案</button>`
                   : ''
               }
             </div>
@@ -1110,32 +1355,49 @@ function renderQuiz() {
     showToast('已重置本单元小测');
   });
 
+  quizContainer.querySelectorAll('[data-fill-input]').forEach((input) => {
+    const qid = input.dataset.fillInput;
+    input.addEventListener('input', () => {
+      const cur = getDefaultAttempt(state.quizAttempts[qid]);
+      cur.textInput = input.value;
+      state.quizAttempts[qid] = cur;
+      saveState();
+      const submitBtn = quizContainer.querySelector(`[data-action="submit"][data-quiz-id="${CSS.escape(qid)}"]`);
+      if (submitBtn) submitBtn.disabled = !input.value.trim();
+    });
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && input.value.trim()) {
+        e.preventDefault();
+        submitQuizById(unit, qid);
+      }
+    });
+  });
+
   quizContainer.querySelectorAll('[data-action]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const action = btn.dataset.action;
       const qid = btn.dataset.quizId;
       const quiz = unit.quizzes.find((q) => q.id === qid);
       if (!quiz) return;
-      const cur = state.quizAttempts[qid] || {
-        selectedIndex: null,
-        submitted: false,
-        isCorrect: false,
-        hintShown: false
-      };
+      const cur = getDefaultAttempt(state.quizAttempts[qid]);
 
       if (action === 'select' && !cur.submitted) {
         cur.selectedIndex = Number(btn.dataset.optIdx);
+      } else if (action === 'add-token' && !cur.submitted) {
+        const tokIdx = Number(btn.dataset.tokenIdx);
+        if (!cur.selectedTokenIndices.includes(tokIdx)) {
+          cur.selectedTokenIndices = [...cur.selectedTokenIndices, tokIdx];
+        }
+      } else if (action === 'remove-token' && !cur.submitted) {
+        const pos = Number(btn.dataset.pos);
+        cur.selectedTokenIndices = cur.selectedTokenIndices.filter((_, i) => i !== pos);
+      } else if (action === 'clear-order' && !cur.submitted) {
+        cur.selectedTokenIndices = [];
       } else if (action === 'hint') {
         cur.hintShown = !cur.hintShown;
-      } else if (action === 'submit' && cur.selectedIndex !== null && !cur.submitted) {
-        cur.submitted = true;
-        cur.isCorrect = cur.selectedIndex === quiz.answerIndex;
-        if (!cur.isCorrect) {
-          logMistakeFromQuiz(unit, quiz, cur.selectedIndex);
-          showToast('答错了，已自动收入错题本');
-        } else {
-          showToast('回答正确！继续保持');
-        }
+      } else if (action === 'submit') {
+        submitQuizById(unit, qid);
+        return;
       }
 
       state.quizAttempts[qid] = cur;
@@ -1146,6 +1408,20 @@ function renderQuiz() {
 }
 
 /* ==================== TAB 3: 错题本 ==================== */
+function getMistakeDisplayInfo(m) {
+  const qType = m.type || 'mcq';
+  const typeShort = QUIZ_TYPE_META[qType]?.short || '选择题';
+  const userText = m.userAnswerText
+    ?? (m.options && m.userIndex !== null && m.userIndex !== undefined
+      ? `${LETTERS[m.userIndex] || '?'}. ${m.options[m.userIndex] ?? ''}`
+      : '—');
+  const rightText = m.correctAnswerText
+    ?? (m.options && m.answerIndex !== null && m.answerIndex !== undefined
+      ? `${LETTERS[m.answerIndex] || '?'}. ${m.options[m.answerIndex] ?? ''}`
+      : '—');
+  return { typeShort, userText, rightText };
+}
+
 function buildMistakesMarkdown() {
   const today = getTodayStr();
   const lines = [`# 错题记录（${today}）`, ''];
@@ -1154,12 +1430,11 @@ function buildMistakesMarkdown() {
     return lines.join('\n');
   }
   state.mistakes.forEach((m, i) => {
-    const userChoice = m.options?.[m.userIndex] ?? '';
-    const rightChoice = m.options?.[m.answerIndex] ?? '';
-    lines.push(`## ${i + 1}. [${m.unitId}] ${m.stem}`);
+    const { typeShort, userText, rightText } = getMistakeDisplayInfo(m);
+    lines.push(`## ${i + 1}. [${m.unitId} · ${typeShort}] ${m.stem}`);
     lines.push(`- **状态**：${m.status === 'mastered' ? '已掌握' : '待复习'}`);
-    lines.push(`- **我的错选**：${LETTERS[m.userIndex] || '?'}. ${userChoice}`);
-    lines.push(`- **正确答案**：${LETTERS[m.answerIndex] || '?'}. ${rightChoice}`);
+    lines.push(`- **我的作答**：${userText}`);
+    lines.push(`- **正确答案**：${rightText}`);
     lines.push(`- **错因分析**：${m.analysis?.wrongReason || ''}`);
     lines.push(`- **考点定位**：${m.analysis?.examPoint || ''}`);
     lines.push(`- **举一反三**：${m.analysis?.extension || ''}`);
@@ -1213,17 +1488,21 @@ function renderMistakes() {
       filtered.length === 0
         ? `<div class="card empty-state">当前筛选下暂无错题 🎉<br/>去「随堂小测」做题，答错会自动记到这里。</div>`
         : filtered
-            .map(
-              (m) => `
+            .map((m) => {
+              const { typeShort, userText, rightText } = getMistakeDisplayInfo(m);
+              return `
               <div class="card">
                 <div class="section-header" style="margin-bottom:6px;">
-                  <span class="pill pill-exam">${escapeHtml(m.unitId)}</span>
+                  <div class="quiz-meta-left">
+                    <span class="pill pill-exam">${escapeHtml(m.unitId)}</span>
+                    <span class="pill pill-type">${escapeHtml(typeShort)}</span>
+                  </div>
                   <span class="pill ${m.status === 'mastered' ? 'pill-success' : 'pill-danger'}">${m.status === 'mastered' ? '已掌握' : '待复习'}</span>
                 </div>
                 <p class="quiz-stem" style="margin-top:4px;">${escapeHtml(m.stem)}</p>
                 <div class="analysis-box" style="margin-top:8px;">
-                  <div class="analysis-row"><strong>我的错选：</strong>${LETTERS[m.userIndex]}. ${escapeHtml(m.options[m.userIndex])}</div>
-                  <div class="analysis-row"><strong>正确答案：</strong>${LETTERS[m.answerIndex]}. ${escapeHtml(m.options[m.answerIndex])}</div>
+                  <div class="analysis-row"><strong>我的作答：</strong>${escapeHtml(userText)}</div>
+                  <div class="analysis-row"><strong>正确答案：</strong>${escapeHtml(rightText)}</div>
                   <div class="analysis-row"><strong>错因分析：</strong>${escapeHtml(m.analysis.wrongReason)}</div>
                   <div class="analysis-row"><strong>考点定位：</strong>${escapeHtml(m.analysis.examPoint)}</div>
                   <div class="analysis-row"><strong>举一反三：</strong>${escapeHtml(m.analysis.extension)}</div>
@@ -1235,8 +1514,8 @@ function renderMistakes() {
                   <button type="button" class="btn btn-ghost btn-sm" data-m-action="delete" data-m-id="${escapeHtml(m.id)}">删除</button>
                 </div>
               </div>
-            `
-            )
+            `;
+            })
             .join('')
     }
   `;
