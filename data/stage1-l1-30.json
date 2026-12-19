@@ -1,7 +1,7 @@
 {
   "stageId": "stage1-l1-30",
   "title": "第一阶段：零基础破冰与核心句型（L1–30）",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "units": [
     {
       "id": "L01-02",
@@ -136,7 +136,69 @@
             "extension": "Is that your house? — No, it isn't. It's my friend's."
           }
         }
-      ]
+      ],
+      "reading": {
+        "lessonTitle": "Lesson 1: Excuse me!",
+        "scene": "街头礼貌询问失物归属",
+        "preQuestion": "Whose handbag is it?",
+        "preAnswer": "It is the woman's handbag.",
+        "lines": [
+          {
+            "speaker": "Man",
+            "en": "Excuse me!",
+            "zh": "对不起（劳驾）！",
+            "blankWords": [
+              "Excuse"
+            ],
+            "note": "向陌生人搭话前用 Excuse me，不用 Sorry。"
+          },
+          {
+            "speaker": "Woman",
+            "en": "Yes?",
+            "zh": "什么事？"
+          },
+          {
+            "speaker": "Man",
+            "en": "Is this your handbag?",
+            "zh": "这是您的手提包吗？",
+            "blankWords": [
+              "your",
+              "handbag"
+            ],
+            "note": "be 动词 is 提前构成一般疑问句。"
+          },
+          {
+            "speaker": "Woman",
+            "en": "Pardon?",
+            "zh": "对不起，请再说一遍。"
+          },
+          {
+            "speaker": "Man",
+            "en": "Is this your handbag?",
+            "zh": "这是您的手提包吗？",
+            "blankWords": [
+              "this"
+            ]
+          },
+          {
+            "speaker": "Woman",
+            "en": "Yes, it is.",
+            "zh": "是的，是我的。",
+            "blankWords": [
+              "it"
+            ],
+            "note": "回答 this 提问时主语换成 it，且肯定简略回答不可缩写。"
+          },
+          {
+            "speaker": "Woman",
+            "en": "Thank you very much.",
+            "zh": "非常感谢！",
+            "blankWords": [
+              "Thank"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "L03-04",
@@ -278,7 +340,86 @@
             "extension": "Here are two useful tips for your exam preparation."
           }
         }
-      ]
+      ],
+      "reading": {
+        "lessonTitle": "Lesson 3: Sorry, sir.",
+        "scene": "衣帽间凭证取回大衣和雨伞",
+        "preQuestion": "Does the man get his umbrella back?",
+        "preAnswer": "No, the attendant gives him the wrong umbrella at first.",
+        "lines": [
+          {
+            "speaker": "Man",
+            "en": "My coat and my umbrella, please.",
+            "zh": "请把我的大衣和伞拿给我。",
+            "blankWords": [
+              "coat",
+              "please"
+            ]
+          },
+          {
+            "speaker": "Man",
+            "en": "Here is my ticket.",
+            "zh": "这是我（寄存东西）的牌子。",
+            "blankWords": [
+              "Here",
+              "ticket"
+            ],
+            "note": "Here is + 单数名词，倒装结构。"
+          },
+          {
+            "speaker": "Attendant",
+            "en": "Thank you, sir. Number five.",
+            "zh": "谢谢，先生。是5号。",
+            "blankWords": [
+              "Number"
+            ],
+            "note": "编号“名词+基数词”不加冠词。"
+          },
+          {
+            "speaker": "Attendant",
+            "en": "Here's your umbrella and your coat.",
+            "zh": "这是您的伞和大衣。",
+            "blankWords": [
+              "your"
+            ]
+          },
+          {
+            "speaker": "Man",
+            "en": "This is not my umbrella.",
+            "zh": "这不是我的伞。",
+            "blankWords": [
+              "not"
+            ],
+            "note": "be 动词后直接加 not 构成否定句。"
+          },
+          {
+            "speaker": "Attendant",
+            "en": "Sorry, sir. Is this your umbrella?",
+            "zh": "对不起，先生。这把伞是您的吗？",
+            "blankWords": [
+              "Sorry"
+            ]
+          },
+          {
+            "speaker": "Man",
+            "en": "No, it isn't.",
+            "zh": "不，不是！",
+            "blankWords": [
+              "isn't"
+            ]
+          },
+          {
+            "speaker": "Attendant",
+            "en": "Is this it?",
+            "zh": "这把是吗？"
+          },
+          {
+            "speaker": "Man",
+            "en": "Yes, it is. Thank you very much.",
+            "zh": "是的，是这把。非常感谢。"
+          }
+        ]
+      }
     },
     {
       "id": "L05-06",
@@ -420,7 +561,82 @@
             "extension": "It is an American car, not a Korean car.（注意：an hour / a university 也按音素判断）"
           }
         }
-      ]
+      ],
+      "reading": {
+        "lessonTitle": "Lesson 5: Nice to meet you.",
+        "scene": "校园里介绍来自不同国家的新同学",
+        "preQuestion": "Is Chang-woo Chinese?",
+        "preAnswer": "No, he isn't. He is Korean.",
+        "lines": [
+          {
+            "speaker": "Mr. Blake",
+            "en": "Good morning.",
+            "zh": "早上好。",
+            "blankWords": [
+              "morning"
+            ]
+          },
+          {
+            "speaker": "Students",
+            "en": "Good morning, Mr. Blake.",
+            "zh": "早上好，布莱克先生。"
+          },
+          {
+            "speaker": "Mr. Blake",
+            "en": "This is Miss Sophie Dupont. Sophie is a new student. She is French.",
+            "zh": "这位是索菲娅·杜邦小姐。索菲娅是个新学生，她是法国人。",
+            "blankWords": [
+              "new",
+              "student"
+            ],
+            "note": "介绍他人用 This is ...；单数可数名词前加不定冠词 a。"
+          },
+          {
+            "speaker": "Mr. Blake",
+            "en": "Sophie, this is Hans. He is German.",
+            "zh": "索菲娅，这位是汉斯。他是德国人。"
+          },
+          {
+            "speaker": "Hans",
+            "en": "Nice to meet you.",
+            "zh": "很高兴见到你。",
+            "blankWords": [
+              "Nice",
+              "meet"
+            ]
+          },
+          {
+            "speaker": "Mr. Blake",
+            "en": "And this is Naoko. She's Japanese.",
+            "zh": "这位是直子。她是日本人。"
+          },
+          {
+            "speaker": "Naoko",
+            "en": "Nice to meet you.",
+            "zh": "很高兴见到你。"
+          },
+          {
+            "speaker": "Mr. Blake",
+            "en": "And this is Chang-woo. He's Korean.",
+            "zh": "这位是昌宇。他是韩国人。"
+          },
+          {
+            "speaker": "Chang-woo",
+            "en": "Nice to meet you.",
+            "zh": "很高兴见到你。"
+          },
+          {
+            "speaker": "Mr. Blake",
+            "en": "And this is Luming. He's Chinese.",
+            "zh": "这位是鲁明。他是中国人。"
+          },
+          {
+            "speaker": "Mr. Blake",
+            "en": "And this is Xiaohui. She's Chinese, too.",
+            "zh": "这位是晓慧。她也是中国人。"
+          }
+        ]
+      }
     },
     {
       "id": "L07-08",
@@ -562,7 +778,101 @@
             "extension": "She is a good teacher (teach). / He is a skilled worker (work)."
           }
         }
-      ]
+      ],
+      "reading": {
+        "lessonTitle": "Lesson 7: Are you a teacher?",
+        "scene": "询问新朋友的国籍与职业",
+        "preQuestion": "What is Robert's job?",
+        "preAnswer": "He is an engineer.",
+        "lines": [
+          {
+            "speaker": "Robert",
+            "en": "I am a new student. My name's Robert.",
+            "zh": "我是个新学生，我的名字叫罗伯特。",
+            "blankWords": [
+              "student"
+            ]
+          },
+          {
+            "speaker": "Sophie",
+            "en": "Nice to meet you. My name's Sophie.",
+            "zh": "很高兴见到你。我的名字叫索菲娅。"
+          },
+          {
+            "speaker": "Robert",
+            "en": "Are you French?",
+            "zh": "你是法国人吗？"
+          },
+          {
+            "speaker": "Sophie",
+            "en": "Yes, I am. Are you French, too?",
+            "zh": "是的，我是法国人。你也是法国人吗？"
+          },
+          {
+            "speaker": "Robert",
+            "en": "No, I am not.",
+            "zh": "不，我不是。"
+          },
+          {
+            "speaker": "Sophie",
+            "en": "What nationality are you?",
+            "zh": "你是哪国人？",
+            "blankWords": [
+              "nationality"
+            ]
+          },
+          {
+            "speaker": "Robert",
+            "en": "I'm Italian.",
+            "zh": "我是意大利人。"
+          },
+          {
+            "speaker": "Robert",
+            "en": "Are you a teacher?",
+            "zh": "你是教师吗？",
+            "blankWords": [
+              "teacher"
+            ],
+            "note": "单数职业名词前必须加不定冠词 a/an。"
+          },
+          {
+            "speaker": "Sophie",
+            "en": "No, I'm not.",
+            "zh": "不，我不是。"
+          },
+          {
+            "speaker": "Robert",
+            "en": "What's your job?",
+            "zh": "你是做什么工作的？",
+            "blankWords": [
+              "job"
+            ]
+          },
+          {
+            "speaker": "Sophie",
+            "en": "I'm a keyboard operator.",
+            "zh": "我是电脑录入员。",
+            "blankWords": [
+              "operator"
+            ]
+          },
+          {
+            "speaker": "Sophie",
+            "en": "What's your job?",
+            "zh": "你是做什么工作的？"
+          },
+          {
+            "speaker": "Robert",
+            "en": "I'm an engineer.",
+            "zh": "我是工程师。",
+            "blankWords": [
+              "an",
+              "engineer"
+            ],
+            "note": "engineer 以元音音素 /e/ 开头，用 an。"
+          }
+        ]
+      }
     },
     {
       "id": "L09-10",
@@ -704,7 +1014,72 @@
             "extension": "How is your father? — He is very well. / How are your friends? — They are fine."
           }
         }
-      ]
+      ],
+      "reading": {
+        "lessonTitle": "Lesson 9: How are you today?",
+        "scene": "熟人见面寒暄近况与道别",
+        "preQuestion": "How is Emma today?",
+        "preAnswer": "She is very well.",
+        "lines": [
+          {
+            "speaker": "Steven",
+            "en": "Hello, Helen.",
+            "zh": "你好，海伦。"
+          },
+          {
+            "speaker": "Helen",
+            "en": "Hi, Steven.",
+            "zh": "你好，史蒂文。"
+          },
+          {
+            "speaker": "Steven",
+            "en": "How are you today?",
+            "zh": "你今天好吗？",
+            "blankWords": [
+              "today"
+            ]
+          },
+          {
+            "speaker": "Helen",
+            "en": "I'm very well, thank you. And you?",
+            "zh": "很好，谢谢你。你好吗？",
+            "blankWords": [
+              "well"
+            ],
+            "note": "well 作表语形容词表示“身体健康”。"
+          },
+          {
+            "speaker": "Steven",
+            "en": "I'm fine, thanks.",
+            "zh": "很好，谢谢。"
+          },
+          {
+            "speaker": "Steven",
+            "en": "How is Tony?",
+            "zh": "托尼好吗？"
+          },
+          {
+            "speaker": "Helen",
+            "en": "He's fine, thanks. How's Emma?",
+            "zh": "他很好，谢谢。埃玛好吗？"
+          },
+          {
+            "speaker": "Steven",
+            "en": "She's very well, too, Helen.",
+            "zh": "她也很好，海伦。"
+          },
+          {
+            "speaker": "Steven",
+            "en": "Goodbye, Helen. Nice to see you.",
+            "zh": "再见，海伦。见到你真高兴。"
+          },
+          {
+            "speaker": "Helen",
+            "en": "Nice to see you, too, Steven. Goodbye.",
+            "zh": "我见到你也很高兴，史蒂文。再见。"
+          }
+        ]
+      }
     },
     {
       "id": "L11-12",
@@ -846,7 +1221,88 @@
             "extension": "Whose is this blue shirt? = Whose blue shirt is this?"
           }
         }
-      ]
+      ],
+      "reading": {
+        "lessonTitle": "Lesson 11: Is this your shirt?",
+        "scene": "老师帮学生寻找白色衬衫的主人",
+        "preQuestion": "Whose shirt is that?",
+        "preAnswer": "It is Tim's shirt.",
+        "lines": [
+          {
+            "speaker": "Teacher",
+            "en": "Whose shirt is that? Is this your shirt, Dave?",
+            "zh": "那是谁的衬衫？戴夫，这是你的衬衫吗？",
+            "blankWords": [
+              "Whose"
+            ],
+            "note": "Whose 提问归属，不可与 Who's 混淆。"
+          },
+          {
+            "speaker": "Dave",
+            "en": "No, sir. It's not my shirt.",
+            "zh": "不，先生。这不是我的衬衫。"
+          },
+          {
+            "speaker": "Dave",
+            "en": "This is my shirt. My shirt's blue.",
+            "zh": "这是我的衬衫。我的衬衫是蓝色的。",
+            "blankWords": [
+              "blue"
+            ]
+          },
+          {
+            "speaker": "Teacher",
+            "en": "Is this shirt Tim's?",
+            "zh": "这件衬衫是蒂姆的吗？",
+            "blankWords": [
+              "Tim's"
+            ],
+            "note": "名词所有格 Tim's 独立作表语。"
+          },
+          {
+            "speaker": "Dave",
+            "en": "Perhaps it is, sir. Tim's shirt's white.",
+            "zh": "也许是，先生。蒂姆的衬衫是白色的。",
+            "blankWords": [
+              "Perhaps",
+              "white"
+            ]
+          },
+          {
+            "speaker": "Teacher",
+            "en": "Tim!",
+            "zh": "蒂姆！"
+          },
+          {
+            "speaker": "Tim",
+            "en": "Yes, sir?",
+            "zh": "什么事，先生？"
+          },
+          {
+            "speaker": "Teacher",
+            "en": "Is this your shirt?",
+            "zh": "这是你的衬衫吗？"
+          },
+          {
+            "speaker": "Tim",
+            "en": "Yes, sir.",
+            "zh": "是的，先生。"
+          },
+          {
+            "speaker": "Teacher",
+            "en": "Here you are. Catch!",
+            "zh": "给你。接着！",
+            "blankWords": [
+              "Catch"
+            ]
+          },
+          {
+            "speaker": "Tim",
+            "en": "Thank you, sir.",
+            "zh": "谢谢您，先生。"
+          }
+        ]
+      }
     },
     {
       "id": "L13-14",
@@ -988,7 +1444,88 @@
             "extension": "friend → friendly（友好的）；day → daily（每日的）；love → lovely（可爱的）。"
           }
         }
-      ]
+      ],
+      "reading": {
+        "lessonTitle": "Lesson 13: A new dress",
+        "scene": "闺蜜展示新买的绿色连衣裙和帽子",
+        "preQuestion": "What colour is Anna's new hat?",
+        "preAnswer": "It is green, the same colour as her new dress.",
+        "lines": [
+          {
+            "speaker": "Louise",
+            "en": "What colour's your new dress?",
+            "zh": "你的新连衣裙是什么颜色的？",
+            "blankWords": [
+              "colour's",
+              "dress"
+            ]
+          },
+          {
+            "speaker": "Anna",
+            "en": "It's green.",
+            "zh": "是绿色的。",
+            "blankWords": [
+              "green"
+            ],
+            "note": "颜色词单独作表语时不加冠词 a。"
+          },
+          {
+            "speaker": "Anna",
+            "en": "Come upstairs and see it.",
+            "zh": "到楼上来看看吧。",
+            "blankWords": [
+              "Come"
+            ],
+            "note": "upstairs 是地点副词，前面不加 to。"
+          },
+          {
+            "speaker": "Louise",
+            "en": "Thank you.",
+            "zh": "谢谢。"
+          },
+          {
+            "speaker": "Anna",
+            "en": "Look! Here it is!",
+            "zh": "瞧！就是这件！"
+          },
+          {
+            "speaker": "Louise",
+            "en": "That's a nice dress. It's very smart.",
+            "zh": "这件连衣裙真好，真时髦。",
+            "blankWords": [
+              "smart"
+            ]
+          },
+          {
+            "speaker": "Anna",
+            "en": "My hat's new, too.",
+            "zh": "我的帽子也是新的。"
+          },
+          {
+            "speaker": "Louise",
+            "en": "What colour is it?",
+            "zh": "是什么颜色的？"
+          },
+          {
+            "speaker": "Anna",
+            "en": "It's the same colour. It's green, too.",
+            "zh": "一样的颜色，也是绿的。",
+            "blankWords": [
+              "same"
+            ],
+            "note": "same 前面必须加定冠词 the。"
+          },
+          {
+            "speaker": "Louise",
+            "en": "That is a lovely hat!",
+            "zh": "真是一顶可爱的帽子！",
+            "blankWords": [
+              "lovely"
+            ],
+            "note": "名词 love + -ly 构成形容词 lovely。"
+          }
+        ]
+      }
     },
     {
       "id": "L15-16",
@@ -1130,7 +1667,97 @@
             "extension": "Are your friends tourists? — Yes, they are. Their passports are here."
           }
         }
-      ]
+      ],
+      "reading": {
+        "lessonTitle": "Lesson 15: Your passports, please.",
+        "scene": "机场海关查验护照与行李箱",
+        "preQuestion": "Are the girls Danish?",
+        "preAnswer": "No, they aren't. They are Norwegian.",
+        "lines": [
+          {
+            "speaker": "Customs Officer",
+            "en": "Are you Swedish?",
+            "zh": "你们是瑞典人吗？"
+          },
+          {
+            "speaker": "Girls",
+            "en": "No, we are not. We are Danish.",
+            "zh": "不，我们不是。我们是丹麦人。"
+          },
+          {
+            "speaker": "Customs Officer",
+            "en": "Are your friends Danish, too?",
+            "zh": "你们的朋友也是丹麦人吗？",
+            "blankWords": [
+              "friends"
+            ]
+          },
+          {
+            "speaker": "Girls",
+            "en": "No, they aren't. They are Norwegian.",
+            "zh": "不，他们不是。他们是挪威人。"
+          },
+          {
+            "speaker": "Customs Officer",
+            "en": "Your passports, please.",
+            "zh": "请出示你们的护照。",
+            "blankWords": [
+              "passports"
+            ]
+          },
+          {
+            "speaker": "Girls",
+            "en": "Here they are.",
+            "zh": "给您。"
+          },
+          {
+            "speaker": "Customs Officer",
+            "en": "Are these your cases?",
+            "zh": "这些是你们的箱子吗？",
+            "blankWords": [
+              "these",
+              "cases"
+            ]
+          },
+          {
+            "speaker": "Girls",
+            "en": "No, they aren't. Our cases are brown. Here they are.",
+            "zh": "不，不是。我们的箱子是棕色的。在这儿呢。",
+            "blankWords": [
+              "they"
+            ],
+            "note": "回答 these 提问时用 they 替代。"
+          },
+          {
+            "speaker": "Customs Officer",
+            "en": "Are you tourists?",
+            "zh": "你们是来旅游的吗？",
+            "blankWords": [
+              "tourists"
+            ]
+          },
+          {
+            "speaker": "Girls",
+            "en": "Yes, we are.",
+            "zh": "是的，我们是。"
+          },
+          {
+            "speaker": "Customs Officer",
+            "en": "Are your friends tourists, too?",
+            "zh": "你们的朋友也是来旅游的吗？"
+          },
+          {
+            "speaker": "Girls",
+            "en": "Yes, they are.",
+            "zh": "是的，他们也是。"
+          },
+          {
+            "speaker": "Customs Officer",
+            "en": "That's fine. Thank you very much.",
+            "zh": "好了。谢谢你们。"
+          }
+        ]
+      }
     },
     {
       "id": "L17-18",
@@ -1272,7 +1899,87 @@
             "extension": "Two women teachers / three men doctors（man/woman 作定语修饰复数名词时也要一起变复数）。"
           }
         }
-      ]
+      ],
+      "reading": {
+        "lessonTitle": "Lesson 17: How do you do?",
+        "scene": "办公室里向来宾正式介绍员工",
+        "preQuestion": "What are Michael Baker and Jeremy Short's jobs?",
+        "preAnswer": "They are sales reps.",
+        "lines": [
+          {
+            "speaker": "Mr. Jackson",
+            "en": "Come and meet our employees, Mr. Richards.",
+            "zh": "来见见我们的雇员，理查兹先生。",
+            "blankWords": [
+              "employees"
+            ],
+            "note": "employ + -ee 构成被动方名词 employee（雇员）。"
+          },
+          {
+            "speaker": "Mr. Richards",
+            "en": "Thank you, Mr. Jackson.",
+            "zh": "谢谢，杰克逊先生。"
+          },
+          {
+            "speaker": "Mr. Jackson",
+            "en": "This is Nicola Grey, and this is Claire Taylor.",
+            "zh": "这位是尼古拉·格雷，这位是克莱尔·泰勒。"
+          },
+          {
+            "speaker": "Mr. Richards",
+            "en": "How do you do?",
+            "zh": "你们好！",
+            "note": "初次正式见面寒暄语，回答仍用 How do you do?"
+          },
+          {
+            "speaker": "Mr. Richards",
+            "en": "Those women are very hard-working. What are their jobs?",
+            "zh": "那些女士很勤快。她们是做什么工作的？",
+            "blankWords": [
+              "women",
+              "jobs"
+            ],
+            "note": "woman 的不规则复数是 women。"
+          },
+          {
+            "speaker": "Mr. Jackson",
+            "en": "They're keyboard operators.",
+            "zh": "她们是电脑录入员。"
+          },
+          {
+            "speaker": "Mr. Jackson",
+            "en": "This is Michael Baker, and this is Jeremy Short.",
+            "zh": "这位是迈克尔·贝克，这位是杰里米·肖特。"
+          },
+          {
+            "speaker": "Mr. Richards",
+            "en": "How do you do? They aren't very busy! What are their jobs?",
+            "zh": "你们好！他们不太忙啊！他们是做什么工作的？"
+          },
+          {
+            "speaker": "Mr. Jackson",
+            "en": "They're sales reps. They're very lazy.",
+            "zh": "他们是推销员。他们非常懒。"
+          },
+          {
+            "speaker": "Mr. Richards",
+            "en": "Who is this young man?",
+            "zh": "这个年轻人是谁？",
+            "blankWords": [
+              "man"
+            ]
+          },
+          {
+            "speaker": "Mr. Jackson",
+            "en": "This is Jim. He's our office assistant.",
+            "zh": "他是吉姆。他是我们的办公室勤杂人员。",
+            "blankWords": [
+              "office",
+              "assistant"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "L19-20",
@@ -1421,7 +2128,87 @@
             "extension": "thirst → thirsty（口渴的）；health → healthy（健康的）；luck → lucky（幸运的）。"
           }
         }
-      ]
+      ],
+      "reading": {
+        "lessonTitle": "Lesson 19: Tired and thirsty",
+        "scene": "妈妈给又累又渴的孩子们买冰淇淋",
+        "preQuestion": "Why do the children thank their mother?",
+        "preAnswer": "Because she buys them two ice creams.",
+        "lines": [
+          {
+            "speaker": "Mother",
+            "en": "What's the matter, children?",
+            "zh": "怎么啦，孩子们？",
+            "blankWords": [
+              "matter",
+              "children"
+            ],
+            "note": "child 的不规则复数为 children。"
+          },
+          {
+            "speaker": "Girl",
+            "en": "We're tired and thirsty, Mum.",
+            "zh": "我们又累又渴，妈妈。"
+          },
+          {
+            "speaker": "Mother",
+            "en": "Sit down here.",
+            "zh": "坐在这儿吧。"
+          },
+          {
+            "speaker": "Mother",
+            "en": "Are you all right now?",
+            "zh": "你们现在好些了吗？",
+            "blankWords": [
+              "right"
+            ]
+          },
+          {
+            "speaker": "Boy",
+            "en": "No, we aren't.",
+            "zh": "不，还没有。"
+          },
+          {
+            "speaker": "Mother",
+            "en": "Look! There's an ice cream man.",
+            "zh": "瞧！有个卖冰淇淋的。",
+            "blankWords": [
+              "There's"
+            ],
+            "note": "There be 句型表存在，绝不可写成 There has。"
+          },
+          {
+            "speaker": "Mother",
+            "en": "Two ice creams, please.",
+            "zh": "请拿两份冰淇淋。"
+          },
+          {
+            "speaker": "Mother",
+            "en": "Here you are, children.",
+            "zh": "拿着，孩子们。"
+          },
+          {
+            "speaker": "Children",
+            "en": "Thanks, Mum.",
+            "zh": "谢谢，妈妈。"
+          },
+          {
+            "speaker": "Girl",
+            "en": "These ice creams are nice.",
+            "zh": "这些冰淇淋真好吃。"
+          },
+          {
+            "speaker": "Mother",
+            "en": "Are you all right now?",
+            "zh": "你们现在好了吗？"
+          },
+          {
+            "speaker": "Children",
+            "en": "Yes, we are, thank you!",
+            "zh": "是的，现在好了，谢谢您！"
+          }
+        ]
+      }
     },
     {
       "id": "L21-22",
@@ -1570,7 +2357,61 @@
             "extension": "Give me a full bottle, not an empty one. / Give me a large box, not a little one."
           }
         }
-      ]
+      ],
+      "reading": {
+        "lessonTitle": "Lesson 21: Which book?",
+        "scene": "确认需要递过来的具体是哪一本书",
+        "preQuestion": "Which book does the man want?",
+        "preAnswer": "He wants the red one on the shelf.",
+        "lines": [
+          {
+            "speaker": "Man",
+            "en": "Give me a book please, Jane.",
+            "zh": "请拿给我一本书，简。",
+            "blankWords": [
+              "Give"
+            ],
+            "note": "Give + 间接宾语(宾格) + 直接宾语。"
+          },
+          {
+            "speaker": "Jane",
+            "en": "Which book? This one?",
+            "zh": "哪一本？是这本吗？",
+            "blankWords": [
+              "one"
+            ],
+            "note": "one 替代前文单数可数名词 book。"
+          },
+          {
+            "speaker": "Man",
+            "en": "No, not that one. The red one.",
+            "zh": "不，不是那本。是那本红皮的。",
+            "blankWords": [
+              "one"
+            ]
+          },
+          {
+            "speaker": "Jane",
+            "en": "This one?",
+            "zh": "这本吗？"
+          },
+          {
+            "speaker": "Man",
+            "en": "Yes, please.",
+            "zh": "是的，请递给我。"
+          },
+          {
+            "speaker": "Jane",
+            "en": "Here you are.",
+            "zh": "给你。"
+          },
+          {
+            "speaker": "Man",
+            "en": "Thank you.",
+            "zh": "谢谢。"
+          }
+        ]
+      }
     },
     {
       "id": "L23-24",
@@ -1712,7 +2553,58 @@
             "extension": "Give them some cups. They need them for tea."
           }
         }
-      ]
+      ],
+      "reading": {
+        "lessonTitle": "Lesson 23: Which glasses?",
+        "scene": "辨认并递过来架子上的几只玻璃杯",
+        "preQuestion": "Which glasses does the man want?",
+        "preAnswer": "He wants the ones on the shelf.",
+        "lines": [
+          {
+            "speaker": "Man",
+            "en": "Give me some glasses please, Jane.",
+            "zh": "请拿给我几只玻璃杯，简。",
+            "blankWords": [
+              "glasses"
+            ]
+          },
+          {
+            "speaker": "Jane",
+            "en": "Which glasses? These glasses?",
+            "zh": "哪几只？这几只吗？"
+          },
+          {
+            "speaker": "Man",
+            "en": "No, not those. The ones on the shelf.",
+            "zh": "不，不是那几只。是架子上的那几只。",
+            "blankWords": [
+              "ones",
+              "shelf"
+            ],
+            "note": "ones 替代复数名词 glasses；on the shelf 作后置定语。"
+          },
+          {
+            "speaker": "Jane",
+            "en": "These?",
+            "zh": "这几只？"
+          },
+          {
+            "speaker": "Man",
+            "en": "Yes, please.",
+            "zh": "是的，请递给我。"
+          },
+          {
+            "speaker": "Jane",
+            "en": "Here you are.",
+            "zh": "给你。"
+          },
+          {
+            "speaker": "Man",
+            "en": "Thanks.",
+            "zh": "谢谢。"
+          }
+        ]
+      }
     },
     {
       "id": "L25-26",
@@ -1854,7 +2746,73 @@
             "extension": "There is an empty bottle and a full cup on the table."
           }
         }
-      ]
+      ],
+      "reading": {
+        "lessonTitle": "Lesson 25: Mrs. Smith's kitchen",
+        "scene": "短文描写：史密斯夫人的厨房布局",
+        "preQuestion": "What colour is the electric cooker?",
+        "preAnswer": "It is blue.",
+        "lines": [
+          {
+            "en": "Mrs. Smith's kitchen is small.",
+            "zh": "史密斯夫人的厨房很小。",
+            "blankWords": [
+              "kitchen"
+            ]
+          },
+          {
+            "en": "There is a refrigerator in the kitchen.",
+            "zh": "厨房里有个电冰箱。",
+            "blankWords": [
+              "There"
+            ]
+          },
+          {
+            "en": "The refrigerator is white. It is on the right.",
+            "zh": "冰箱是白色的，它位于右侧。",
+            "blankWords": [
+              "The"
+            ],
+            "note": "二次提及同一物品用定冠词 the；on the right 表示在右边。"
+          },
+          {
+            "en": "There is an electric cooker in the kitchen.",
+            "zh": "厨房里有个电灶。",
+            "blankWords": [
+              "electric",
+              "cooker"
+            ],
+            "note": "注意 cooker 是炊具/炉灶，厨师是 cook。"
+          },
+          {
+            "en": "The cooker is blue. It is on the left.",
+            "zh": "电灶是蓝色的，它位于左侧。"
+          },
+          {
+            "en": "There is a table in the middle of the room.",
+            "zh": "房间的中央有张桌子。",
+            "blankWords": [
+              "middle",
+              "room"
+            ],
+            "note": "in the middle of 固定短语表示“在……中央”。"
+          },
+          {
+            "en": "There is a bottle on the table. The bottle is empty.",
+            "zh": "桌子上有个瓶子。瓶子是空的。",
+            "blankWords": [
+              "bottle"
+            ]
+          },
+          {
+            "en": "There is a cup on the table, too. The cup is clean.",
+            "zh": "桌子上还有一只杯子。杯子很干净。",
+            "blankWords": [
+              "cup"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "L27-28",
@@ -1996,7 +2954,65 @@
             "extension": "Is there a stereo in the room? — No, there isn't."
           }
         }
-      ]
+      ],
+      "reading": {
+        "lessonTitle": "Lesson 27: Mrs. Smith's living room",
+        "scene": "短文描写：史密斯夫人的客厅陈设",
+        "preQuestion": "Where are the books?",
+        "preAnswer": "They are on the stereo.",
+        "lines": [
+          {
+            "en": "Mrs. Smith's living room is large.",
+            "zh": "史密斯夫人的客厅很大。",
+            "blankWords": [
+              "living"
+            ]
+          },
+          {
+            "en": "There is a television in the room. The television is near the window.",
+            "zh": "客厅里有台电视机。电视机靠近窗户。",
+            "blankWords": [
+              "near",
+              "window"
+            ]
+          },
+          {
+            "en": "There are some magazines on the television.",
+            "zh": "电视机上放着几本杂志。",
+            "blankWords": [
+              "some"
+            ],
+            "note": "肯定句中用 some 表示“一些”。"
+          },
+          {
+            "en": "There is a table in the room. There are some newspapers on the table.",
+            "zh": "房间里有张桌子，桌子上放着几份报纸。"
+          },
+          {
+            "en": "There are some armchairs in the room. The armchairs are near the table.",
+            "zh": "房间里有几把扶手椅，它们靠近桌子。"
+          },
+          {
+            "en": "There is a stereo in the room. The stereo is near the door.",
+            "zh": "房间里有台立体声音响，音响靠近门。",
+            "blankWords": [
+              "door"
+            ]
+          },
+          {
+            "en": "There are some books on the stereo.",
+            "zh": "音响上面有几本书。"
+          },
+          {
+            "en": "There are some pictures in the room. The pictures are on the wall.",
+            "zh": "房间里有几幅画，画挂在墙上。",
+            "blankWords": [
+              "pictures",
+              "wall"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "L29-30",
@@ -2145,7 +3161,73 @@
             "extension": "short → shorten（缩短）；wide → widen（加宽）；broad → broaden（拓宽）。"
           }
         }
-      ]
+      ],
+      "reading": {
+        "lessonTitle": "Lesson 29: Come in, Amy.",
+        "scene": "史密斯夫人交代艾米整理凌乱的卧室",
+        "preQuestion": "How must Amy clean the floor?",
+        "preAnswer": "She must sweep the floor.",
+        "lines": [
+          {
+            "speaker": "Mrs. Smith",
+            "en": "Come in, Amy. Shut the door, please.",
+            "zh": "进来，艾米。请把门关上。",
+            "blankWords": [
+              "Shut"
+            ]
+          },
+          {
+            "speaker": "Mrs. Smith",
+            "en": "This bedroom's very untidy.",
+            "zh": "这间卧室太不整洁了。",
+            "blankWords": [
+              "untidy"
+            ],
+            "note": "否定前缀 un- + tidy 构成 untidy。"
+          },
+          {
+            "speaker": "Amy",
+            "en": "What must I do, Mrs. Smith?",
+            "zh": "我应该做些什么呢，史密斯夫人？",
+            "blankWords": [
+              "must"
+            ],
+            "note": "情态动词 must 后接动词原形 do。"
+          },
+          {
+            "speaker": "Mrs. Smith",
+            "en": "Open the window and air the room.",
+            "zh": "打开窗户，给房间通通风。",
+            "blankWords": [
+              "air"
+            ],
+            "note": "air 此处为名词活用作动词，意为“使通风”。"
+          },
+          {
+            "speaker": "Mrs. Smith",
+            "en": "Then put these clothes in the wardrobe.",
+            "zh": "然后把这些衣服放进衣橱里。",
+            "blankWords": [
+              "put"
+            ]
+          },
+          {
+            "speaker": "Mrs. Smith",
+            "en": "Then make the bed.",
+            "zh": "再把床整理一下。"
+          },
+          {
+            "speaker": "Mrs. Smith",
+            "en": "Dust the dressing table.",
+            "zh": "掸掉梳妆台上的灰尘。"
+          },
+          {
+            "speaker": "Mrs. Smith",
+            "en": "Then sweep the floor.",
+            "zh": "然后扫扫地。"
+          }
+        ]
+      }
     }
   ]
 }

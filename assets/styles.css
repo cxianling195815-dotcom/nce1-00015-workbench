@@ -766,3 +766,256 @@ html, body {
   padding: 36px 16px;
   color: var(--text-muted);
 }
+
+/* Study Sub-tabs (Segmented Control) */
+.study-subtabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+
+.subtab-btn {
+  min-height: 38px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 4px 6px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.subtab-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+:root[data-theme="dark"] .subtab-btn.active {
+  color: #0f172a;
+}
+
+/* Reading Module */
+.reading-scene {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 2px 0 0;
+}
+
+.pre-question-box {
+  margin: 12px 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--primary-soft);
+  border: 1px dashed var(--primary);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.pre-question-answer {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+  color: var(--success);
+  font-weight: 600;
+}
+
+.reading-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+.mode-pills {
+  display: inline-flex;
+  gap: 4px;
+  background: var(--surface);
+  padding: 3px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+}
+
+.mode-pill {
+  min-height: 30px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mode-pill.active {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+:root[data-theme="dark"] .mode-pill.active {
+  color: #0f172a;
+}
+
+.audio-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.reading-lines {
+  display: grid;
+  gap: 10px;
+}
+
+.reading-line {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  background: var(--surface-subtle);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.reading-line.speaking {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.reading-line-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.reading-line-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.reading-speaker {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 1px 7px;
+  border-radius: 6px;
+  margin-bottom: 4px;
+}
+
+.reading-en {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+.reading-zh {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.reading-note {
+  margin-top: 6px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: var(--accent-bg);
+  color: var(--accent-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.line-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.line-icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.line-icon-btn.active {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.vocab-highlight {
+  border-bottom: 2px dotted var(--accent);
+  color: inherit;
+  cursor: pointer;
+  padding: 0 1px;
+  border-radius: 3px;
+}
+
+.vocab-highlight:hover {
+  background: var(--accent-bg);
+}
+
+.cloze-blank {
+  display: inline-block;
+  min-width: 52px;
+  padding: 0 6px;
+  margin: 0 2px;
+  border: none;
+  border-bottom: 2px solid var(--primary);
+  border-radius: 4px 4px 0 0;
+  background: var(--surface);
+  color: transparent;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  user-select: none;
+}
+
+.cloze-blank.revealed {
+  color: var(--success);
+  border-bottom-color: var(--success);
+  background: var(--success-bg);
+}
+
+.vocab-popover {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1.5px solid var(--accent);
+  box-shadow: var(--shadow);
+}
+
+.vocab-popover-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}

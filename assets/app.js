@@ -6,6 +6,9 @@ const DEFAULT_TIMER_SECONDS = 30 * 60;
 
 const defaultProgressState = () => ({
   activeTab: 'study',
+  studySubTab: 'reading', // 'reading' | 'vocab' | 'grammar'
+  readingMode: 'bilingual', // 'en' | 'bilingual' | 'cloze'
+  speechRate: 0.9, // 0.75 | 0.9 | 1.0
   currentUnitId: 'L01-02',
   completedUnits: [],
   maskVocab: false,
@@ -19,6 +22,12 @@ let manifestData = null;
 let stageData = null;
 let state = loadState();
 let revealedVocabKeys = new Set();
+let revealedLineZh = new Set();
+let revealedBlanks = new Set();
+let preAnswerShown = false;
+let activeVocabPopover = null;
+let speakingLineIndex = -1;
+let isPlayingAll = false;
 
 // Focus timer (session-level)
 let timerRemaining = DEFAULT_TIMER_SECONDS;
@@ -68,12 +77,80 @@ function escapeHtml(str) {
     .replaceAll("'", '&#39;');
 }
 
+function escapeRegex(str) {
+  return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
 let toastTimer = null;
 function showToast(msg) {
   toastEl.textContent = msg;
   toastEl.classList.remove('hidden');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 2400);
+}
+
+/* ==================== Speech Synthesis ==================== */
+function stopSpeech() {
+  isPlayingAll = false;
+  speakingLineIndex = -1;
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+  }
+  studyContainer?.querySelectorAll('.reading-line.speaking').forEach((el) => el.classList.remove('speaking'));
+  const playBtn = document.getElementById('playAllReadingBtn');
+  if (playBtn) playBtn.textContent = '▶ 整篇连读';
+}
+
+function speakText(text, lineIdx = -1, onEnd = null) {
+  if (!('speechSynthesis' in window)) {
+    showToast('当前浏览器不支持语音朗读');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'en-GB';
+  utter.rate = state.speechRate || 0.9;
+  speakingLineIndex = lineIdx;
+  highlightSpeakingLine(lineIdx);
+
+  utter.onend = () => {
+    if (onEnd) {
+      onEnd();
+    } else {
+      speakingLineIndex = -1;
+      highlightSpeakingLine(-1);
+    }
+  };
+  utter.onerror = () => {
+    stopSpeech();
+  };
+  window.speechSynthesis.speak(utter);
+}
+
+function highlightSpeakingLine(idx) {
+  studyContainer?.querySelectorAll('.reading-line').forEach((el) => {
+    el.classList.toggle('speaking', Number(el.dataset.lineIdx) === idx);
+  });
+}
+
+function playAllLines(lines, startIdx = 0) {
+  if (!lines?.length) return;
+  if (!('speechSynthesis' in window)) {
+    showToast('当前浏览器不支持语音朗读');
+    return;
+  }
+  isPlayingAll = true;
+  const playBtn = document.getElementById('playAllReadingBtn');
+  if (playBtn) playBtn.textContent = '⏹ 停止朗读';
+
+  const next = (idx) => {
+    if (!isPlayingAll || idx >= lines.length) {
+      stopSpeech();
+      return;
+    }
+    speakText(lines[idx].en, idx, () => next(idx + 1));
+  };
+  next(startIdx);
 }
 
 function initTheme() {
@@ -147,6 +224,9 @@ function validateStagePayload(data) {
     if (!u.id || !u.title || !Array.isArray(u.vocab) || !Array.isArray(u.grammarAnchors) || !Array.isArray(u.quizzes)) {
       return `第 ${i + 1} 个单元缺少必填字段（id/title/vocab/grammarAnchors/quizzes）`;
     }
+    if (u.reading && (!Array.isArray(u.reading.lines) || u.reading.lines.length === 0)) {
+      return `单元 ${u.id} 的 reading.lines 必须为非空数组`;
+    }
     for (const q of u.quizzes) {
       if (!q.id || !q.stem || !Array.isArray(q.options) || q.options.length !== 4 || typeof q.answerIndex !== 'number' || !q.analysis) {
         return `单元 ${u.id} 中存在不符合契约的题目（需 4 个 options、answerIndex 及 analysis）`;
@@ -198,15 +278,25 @@ function populateUnitSelect() {
     .join('');
 }
 
+function resetUnitViewEphemeralState() {
+  stopSpeech();
+  revealedVocabKeys.clear();
+  revealedLineZh.clear();
+  revealedBlanks.clear();
+  preAnswerShown = false;
+  activeVocabPopover = null;
+}
+
 unitSelectEl.addEventListener('change', (e) => {
   state.currentUnitId = e.target.value;
-  revealedVocabKeys.clear();
+  resetUnitViewEphemeralState();
   saveState();
   renderStudy();
   renderQuiz();
 });
 
 function switchTab(tab, persist = true) {
+  if (tab !== 'study') stopSpeech();
   state.activeTab = tab;
   if (persist) saveState();
 
@@ -244,27 +334,172 @@ function renderAll() {
 }
 
 /* ==================== TAB 1: 今日学习 ==================== */
-function renderStudy() {
-  const unit = getCurrentUnit();
-  if (!unit) return;
-  const isDone = state.completedUnits.includes(unit.id);
+function renderReadingLineHtml(unit, line, lineIdx) {
+  const rawEn = line.en || '';
 
-  studyContainer.innerHTML = `
-    <div class="card unit-hero">
-      <div class="hero-top">
-        <span class="pill pill-light">${escapeHtml(unit.id)}</span>
-        <span class="pill pill-light">预计 ${escapeHtml(unit.estimatedMinutes)} 分钟</span>
+  if (state.readingMode === 'cloze') {
+    const targets = (line.blankWords && line.blankWords.length)
+      ? line.blankWords
+      : unit.vocab.map((v) => v.word);
+    const validTargets = [...new Set(targets.filter(Boolean))].sort((a, b) => b.length - a.length);
+    if (!validTargets.length) return escapeHtml(rawEn);
+
+    const pattern = new RegExp(`\\b(${validTargets.map(escapeRegex).join('|')})\\b`, 'gi');
+    let blankCounter = 0;
+    let lastIndex = 0;
+    let out = '';
+    let match;
+
+    while ((match = pattern.exec(rawEn)) !== null) {
+      out += escapeHtml(rawEn.slice(lastIndex, match.index));
+      const blankKey = `${unit.id}-${lineIdx}-${blankCounter}`;
+      blankCounter += 1;
+      const revealed = revealedBlanks.has(blankKey);
+      out += `<button type="button" class="cloze-blank ${revealed ? 'revealed' : ''}" data-blank-key="${escapeHtml(blankKey)}">${escapeHtml(match[0])}</button>`;
+      lastIndex = pattern.lastIndex;
+    }
+    out += escapeHtml(rawEn.slice(lastIndex));
+    return out;
+  }
+
+  // Highlight core vocab words in 'en' and 'bilingual' modes
+  const vocabMap = new Map();
+  unit.vocab.forEach((v, idx) => {
+    const base = v.word.toLowerCase();
+    vocabMap.set(base, idx);
+    if (!base.endsWith('s')) vocabMap.set(`${base}s`, idx);
+    if (base.endsWith('s') || base.endsWith('sh') || base.endsWith('ch')) vocabMap.set(`${base}es`, idx);
+  });
+  const tokens = [...vocabMap.keys()].sort((a, b) => b.length - a.length);
+  if (!tokens.length) return escapeHtml(rawEn);
+
+  const pattern = new RegExp(`\\b(${tokens.map(escapeRegex).join('|')})\\b`, 'gi');
+  let lastIndex = 0;
+  let out = '';
+  let match;
+
+  while ((match = pattern.exec(rawEn)) !== null) {
+    out += escapeHtml(rawEn.slice(lastIndex, match.index));
+    const vIdx = vocabMap.get(match[0].toLowerCase());
+    if (vIdx !== undefined) {
+      out += `<span class="vocab-highlight" data-vocab-pop="${vIdx}">${escapeHtml(match[0])}</span>`;
+    } else {
+      out += escapeHtml(match[0]);
+    }
+    lastIndex = pattern.lastIndex;
+  }
+  out += escapeHtml(rawEn.slice(lastIndex));
+  return out;
+}
+
+function renderReadingSection(unit) {
+  const reading = unit.reading;
+  if (!reading) {
+    return `<div class="card empty-state">当前导入的阶段数据未包含本单元课文，请切换到「核心词汇」或「语法考点」学习。</div>`;
+  }
+
+  const speedLabel = state.speechRate <= 0.8 ? '0.8x 慢速' : '1.0x 常速';
+  const popVocab = activeVocabPopover !== null ? unit.vocab[activeVocabPopover] : null;
+
+  return `
+    <div class="card">
+      <div class="section-header" style="margin-bottom:4px;">
+        <div>
+          <h3 class="section-title">${escapeHtml(reading.lessonTitle || unit.title)}</h3>
+          ${reading.scene ? `<p class="reading-scene">场景：${escapeHtml(reading.scene)}</p>` : ''}
+        </div>
+        <span class="pill pill-neutral">${reading.lines.length} 句</span>
       </div>
-      <h2 style="margin:0;font-size:20px;">${escapeHtml(unit.title)}</h2>
-      <p class="muted-text">${escapeHtml(stageData.title)}</p>
-      <div class="btn-row" style="margin-top:14px;">
-        <button type="button" class="btn btn-sm ${isDone ? 'btn-accent' : 'btn-secondary'}" id="toggleUnitDoneBtn">
-          ${isDone ? '✓ 已完成本单元' : '标记本单元已学'}
-        </button>
-        <button type="button" class="btn btn-sm btn-accent" id="goQuizBtn">去做随堂小测 (${unit.quizzes.length}题) →</button>
+
+      ${
+        reading.preQuestion
+          ? `
+            <div class="pre-question-box" id="preQuestionBox">
+              <div><strong>🤔 读前思考：</strong>${escapeHtml(reading.preQuestion)} <span class="muted-text" style="font-size:12px;">(${preAnswerShown ? '点击收起' : '点击核对参考答案'})</span></div>
+              ${preAnswerShown && reading.preAnswer ? `<div class="pre-question-answer">参考答案：${escapeHtml(reading.preAnswer)}</div>` : ''}
+            </div>
+          `
+          : ''
+      }
+
+      <div class="reading-controls">
+        <div class="mode-pills" role="tablist" aria-label="阅读模式">
+          <button type="button" class="mode-pill ${state.readingMode === 'en' ? 'active' : ''}" data-rmode="en">纯英文</button>
+          <button type="button" class="mode-pill ${state.readingMode === 'bilingual' ? 'active' : ''}" data-rmode="bilingual">双语</button>
+          <button type="button" class="mode-pill ${state.readingMode === 'cloze' ? 'active' : ''}" data-rmode="cloze">挖空背诵</button>
+        </div>
+        <div class="audio-controls">
+          <button type="button" class="btn btn-secondary btn-sm" id="toggleSpeechRateBtn">${speedLabel}</button>
+          <button type="button" class="btn btn-primary btn-sm" id="playAllReadingBtn">${isPlayingAll ? '⏹ 停止朗读' : '▶ 整篇连读'}</button>
+        </div>
+      </div>
+
+      ${
+        state.readingMode === 'cloze'
+          ? `
+            <div class="btn-row" style="margin-bottom:10px;">
+              <span class="muted-text" style="font-size:12px;flex:1;">点击横线揭晓挖空词（结合 00015 完形/填词思路）</span>
+              <button type="button" class="btn btn-ghost btn-sm" id="resetClozeBtn">重置挖空</button>
+            </div>
+          `
+          : `<p class="muted-text" style="font-size:12px;margin:0 0 10px;">虚线标出的核心词可点击查看释义与 00015 词频；点 🔊 单句跟读。</p>`
+      }
+
+      ${
+        popVocab
+          ? `
+            <div class="vocab-popover" id="vocabPopover">
+              <div class="vocab-popover-top">
+                <div class="vocab-word-group">
+                  <span class="vocab-word" style="font-size:16px;">${escapeHtml(popVocab.word)}</span>
+                  <span class="vocab-phonetic">${escapeHtml(popVocab.phonetic)}</span>
+                  <span class="vocab-pos">${escapeHtml(popVocab.pos)}</span>
+                </div>
+                <button type="button" class="line-icon-btn" id="closeVocabPopoverBtn" aria-label="关闭词卡">✕</button>
+              </div>
+              <div style="margin-top:6px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <span style="font-size:14px;font-weight:600;">${escapeHtml(popVocab.meaning)}</span>
+                <span class="pill pill-exam">${escapeHtml(popVocab.examTag)}</span>
+              </div>
+            </div>
+          `
+          : ''
+      }
+
+      <div class="reading-lines" style="margin-top:10px;">
+        ${reading.lines
+          .map((line, idx) => {
+            const lineKey = `${unit.id}-${idx}`;
+            const showZh = state.readingMode === 'bilingual' || revealedLineZh.has(lineKey);
+            return `
+              <div class="reading-line ${speakingLineIndex === idx ? 'speaking' : ''}" data-line-idx="${idx}">
+                <div class="reading-line-top">
+                  <div class="reading-line-body">
+                    ${line.speaker ? `<span class="reading-speaker">${escapeHtml(line.speaker)}</span>` : ''}
+                    <p class="reading-en">${renderReadingLineHtml(unit, line, idx)}</p>
+                    ${showZh ? `<p class="reading-zh">${escapeHtml(line.zh)}</p>` : ''}
+                    ${line.note ? `<div class="reading-note">💡 ${escapeHtml(line.note)}</div>` : ''}
+                  </div>
+                  <div class="line-actions">
+                    <button type="button" class="line-icon-btn" data-speak-line="${idx}" title="朗读本句" aria-label="朗读本句">🔊</button>
+                    ${
+                      state.readingMode !== 'bilingual'
+                        ? `<button type="button" class="line-icon-btn ${showZh ? 'active' : ''}" data-toggle-zh="${escapeHtml(lineKey)}" title="显示/隐藏中文">译</button>`
+                        : ''
+                    }
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join('')}
       </div>
     </div>
+  `;
+}
 
+function renderVocabSection(unit) {
+  return `
     <div class="card">
       <div class="section-header">
         <h3 class="section-title">核心高频词 (${unit.vocab.length})</h3>
@@ -285,7 +520,10 @@ function renderStudy() {
                     <span class="vocab-phonetic">${escapeHtml(v.phonetic)}</span>
                     <span class="vocab-pos">${escapeHtml(v.pos)}</span>
                   </div>
-                  <span class="pill pill-exam">${escapeHtml(v.examTag)}</span>
+                  <div style="display:flex;align-items:center;gap:6px;">
+                    <span class="pill pill-exam">${escapeHtml(v.examTag)}</span>
+                    <button type="button" class="line-icon-btn" data-speak-word="${escapeHtml(v.word)}" title="朗读单词" aria-label="朗读单词">🔊</button>
+                  </div>
                 </div>
                 <div class="vocab-meaning ${masked ? 'masked' : ''}">${escapeHtml(v.meaning)}</div>
               </div>
@@ -294,7 +532,11 @@ function renderStudy() {
           .join('')}
       </div>
     </div>
+  `;
+}
 
+function renderGrammarSection(unit) {
+  return `
     <div class="card">
       <div class="section-header">
         <h3 class="section-title">语法锚点 × 00015 考点映射</h3>
@@ -312,6 +554,44 @@ function renderStudy() {
         .join('')}
     </div>
   `;
+}
+
+function renderStudy() {
+  const unit = getCurrentUnit();
+  if (!unit) return;
+  const isDone = state.completedUnits.includes(unit.id);
+  const hasReading = Boolean(unit.reading?.lines?.length);
+  const activeSubTab = (!hasReading && state.studySubTab === 'reading') ? 'vocab' : (state.studySubTab || 'reading');
+
+  let subContentHtml = '';
+  if (activeSubTab === 'reading') subContentHtml = renderReadingSection(unit);
+  else if (activeSubTab === 'vocab') subContentHtml = renderVocabSection(unit);
+  else subContentHtml = renderGrammarSection(unit);
+
+  studyContainer.innerHTML = `
+    <div class="card unit-hero">
+      <div class="hero-top">
+        <span class="pill pill-light">${escapeHtml(unit.id)}</span>
+        <span class="pill pill-light">预计 ${escapeHtml(unit.estimatedMinutes)} 分钟</span>
+      </div>
+      <h2 style="margin:0;font-size:20px;">${escapeHtml(unit.title)}</h2>
+      <p class="muted-text">${escapeHtml(stageData.title)}</p>
+      <div class="btn-row" style="margin-top:14px;">
+        <button type="button" class="btn btn-sm ${isDone ? 'btn-accent' : 'btn-secondary'}" id="toggleUnitDoneBtn">
+          ${isDone ? '✓ 已完成本单元' : '标记本单元已学'}
+        </button>
+        <button type="button" class="btn btn-sm btn-accent" id="goQuizBtn">去做随堂小测 (${unit.quizzes.length}题) →</button>
+      </div>
+    </div>
+
+    <div class="study-subtabs" role="tablist" aria-label="今日学习模块">
+      <button type="button" class="subtab-btn ${activeSubTab === 'reading' ? 'active' : ''}" data-subtab="reading">📖 课文精读</button>
+      <button type="button" class="subtab-btn ${activeSubTab === 'vocab' ? 'active' : ''}" data-subtab="vocab">🔤 核心词汇 (${unit.vocab.length})</button>
+      <button type="button" class="subtab-btn ${activeSubTab === 'grammar' ? 'active' : ''}" data-subtab="grammar">🎯 语法考点 (${unit.grammarAnchors.length})</button>
+    </div>
+
+    ${subContentHtml}
+  `;
 
   document.getElementById('toggleUnitDoneBtn').addEventListener('click', () => {
     if (state.completedUnits.includes(unit.id)) {
@@ -328,11 +608,109 @@ function renderStudy() {
 
   document.getElementById('goQuizBtn').addEventListener('click', () => switchTab('quiz'));
 
-  document.getElementById('toggleVocabMaskBtn').addEventListener('click', () => {
+  studyContainer.querySelectorAll('[data-subtab]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.subtab !== 'reading') stopSpeech();
+      state.studySubTab = btn.dataset.subtab;
+      saveState();
+      renderStudy();
+    });
+  });
+
+  // Reading events
+  document.getElementById('preQuestionBox')?.addEventListener('click', () => {
+    preAnswerShown = !preAnswerShown;
+    renderStudy();
+  });
+
+  studyContainer.querySelectorAll('[data-rmode]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.readingMode = btn.dataset.rmode;
+      activeVocabPopover = null;
+      saveState();
+      renderStudy();
+    });
+  });
+
+  document.getElementById('toggleSpeechRateBtn')?.addEventListener('click', () => {
+    state.speechRate = state.speechRate <= 0.8 ? 1.0 : 0.78;
+    saveState();
+    renderStudy();
+    showToast(`朗读语速已切换为 ${state.speechRate <= 0.8 ? '0.8x 慢速' : '1.0x 常速'}`);
+  });
+
+  document.getElementById('playAllReadingBtn')?.addEventListener('click', () => {
+    if (isPlayingAll) {
+      stopSpeech();
+    } else if (unit.reading?.lines) {
+      playAllLines(unit.reading.lines, 0);
+    }
+  });
+
+  document.getElementById('resetClozeBtn')?.addEventListener('click', () => {
+    revealedBlanks.clear();
+    renderStudy();
+    showToast('已重置全部挖空');
+  });
+
+  document.getElementById('closeVocabPopoverBtn')?.addEventListener('click', () => {
+    activeVocabPopover = null;
+    renderStudy();
+  });
+
+  studyContainer.querySelectorAll('[data-speak-line]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const idx = Number(btn.dataset.speakLine);
+      isPlayingAll = false;
+      const playBtn = document.getElementById('playAllReadingBtn');
+      if (playBtn) playBtn.textContent = '▶ 整篇连读';
+      if (unit.reading?.lines?.[idx]) {
+        speakText(unit.reading.lines[idx].en, idx);
+      }
+    });
+  });
+
+  studyContainer.querySelectorAll('[data-toggle-zh]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const key = btn.dataset.toggleZh;
+      if (revealedLineZh.has(key)) revealedLineZh.delete(key);
+      else revealedLineZh.add(key);
+      renderStudy();
+    });
+  });
+
+  studyContainer.querySelectorAll('[data-blank-key]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.blankKey;
+      if (revealedBlanks.has(key)) revealedBlanks.delete(key);
+      else revealedBlanks.add(key);
+      renderStudy();
+    });
+  });
+
+  studyContainer.querySelectorAll('[data-vocab-pop]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const idx = Number(el.dataset.vocabPop);
+      activeVocabPopover = activeVocabPopover === idx ? null : idx;
+      renderStudy();
+    });
+  });
+
+  // Vocab events
+  document.getElementById('toggleVocabMaskBtn')?.addEventListener('click', () => {
     state.maskVocab = !state.maskVocab;
     revealedVocabKeys.clear();
     saveState();
     renderStudy();
+  });
+
+  studyContainer.querySelectorAll('[data-speak-word]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      speakText(btn.dataset.speakWord, -1);
+    });
   });
 
   studyContainer.querySelectorAll('.vocab-item').forEach((el) => {
@@ -679,11 +1057,12 @@ function renderProgress() {
       ${stageData.units
         .map((u) => {
           const done = state.completedUnits.includes(u.id);
+          const hasReading = Boolean(u.reading?.lines?.length);
           return `
             <div class="unit-progress-item" data-jump-unit="${escapeHtml(u.id)}">
               <div>
                 <strong>${escapeHtml(u.id)}</strong> · ${escapeHtml(u.title)}
-                <div class="muted-text">${u.vocab.length} 词 · ${u.grammarAnchors.length} 考点 · ${u.quizzes.length} 题</div>
+                <div class="muted-text">${hasReading ? '1 篇课文 · ' : ''}${u.vocab.length} 词 · ${u.grammarAnchors.length} 考点 · ${u.quizzes.length} 题</div>
               </div>
               <span class="pill ${done ? 'pill-success' : 'pill-neutral'}">${done ? '已学' : '未学'}</span>
             </div>
@@ -730,6 +1109,7 @@ function renderProgress() {
   progressContainer.querySelectorAll('[data-jump-unit]').forEach((el) => {
     el.addEventListener('click', () => {
       state.currentUnitId = el.dataset.jumpUnit;
+      resetUnitViewEphemeralState();
       saveState();
       populateUnitSelect();
       switchTab('study');
@@ -792,6 +1172,7 @@ document.getElementById('confirmImportStageBtn').addEventListener('click', () =>
     localStorage.setItem(CUSTOM_STAGE_KEY, JSON.stringify(parsed));
     stageData = parsed;
     state.currentUnitId = stageData.units[0].id;
+    resetUnitViewEphemeralState();
     saveState();
     closeImportModal();
     renderAll();
@@ -805,9 +1186,10 @@ document.getElementById('confirmImportStageBtn').addEventListener('click', () =>
 document.getElementById('resetStageDataBtn').addEventListener('click', async () => {
   localStorage.removeItem(CUSTOM_STAGE_KEY);
   stageData = null;
+  resetUnitViewEphemeralState();
   await loadInitialData();
   closeImportModal();
-  showToast('已恢复默认种子数据包');
+  showToast('已恢复默认数据包');
 });
 
 /* ==================== Boot ==================== */
