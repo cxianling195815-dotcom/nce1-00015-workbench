@@ -1019,3 +1019,131 @@ html, body {
   justify-content: space-between;
   gap: 8px;
 }
+
+/* Ebbinghaus Spaced Repetition */
+.eb-banner {
+  border-left: 4px solid var(--accent);
+  background: var(--surface);
+}
+
+.eb-banner.all-clear {
+  border-left-color: var(--success);
+}
+
+.eb-due-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.eb-due-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.eb-due-info {
+  flex: 1 1 170px;
+  min-width: 0;
+}
+
+.eb-due-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.eb-due-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.eb-week-strip {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin: 12px 0;
+}
+
+.eb-day-cell {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 4px;
+  text-align: center;
+}
+
+.eb-day-cell.today {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.eb-day-cell.has-due {
+  border-color: var(--accent);
+}
+
+.eb-day-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.eb-day-count {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text);
+  margin-top: 2px;
+}
+
+.eb-day-cell.has-due .eb-day-count {
+  color: var(--accent);
+}
+
+.eb-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.eb-dot {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+}
+
+.eb-dot.done {
+  background: var(--success-bg);
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.eb-dot.current {
+  background: var(--accent-bg);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.eb-plan-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--surface-subtle);
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}

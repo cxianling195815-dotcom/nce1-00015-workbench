@@ -3,14 +3,16 @@ const CUSTOM_STAGE_KEY = 'nce1_00015_custom_stage1_v1';
 const THEME_KEY = 'nce1_00015_theme_v1';
 const LETTERS = ['A', 'B', 'C', 'D'];
 const DEFAULT_TIMER_SECONDS = 30 * 60;
+const EBBINGHAUS_INTERVALS = [1, 2, 4, 7, 15, 30]; // days after initial learning
 
 const defaultProgressState = () => ({
   activeTab: 'study',
   studySubTab: 'reading', // 'reading' | 'vocab' | 'grammar'
   readingMode: 'bilingual', // 'en' | 'bilingual' | 'cloze'
-  speechRate: 0.9, // 0.75 | 0.9 | 1.0
+  speechRate: 0.9, // 0.78 | 1.0
   currentUnitId: 'L01-02',
   completedUnits: [],
+  reviewRecords: {}, // { [unitId]: { firstLearnedDate, stageIndex, nextReviewDate, history: [] } }
   maskVocab: false,
   quizAttempts: {}, // { [quizId]: { selectedIndex, submitted, isCorrect, hintShown } }
   mistakes: [], // [{ id, unitId, unitTitle, stem, options, userIndex, answerIndex, analysis, status: 'pending'|'mastered', updatedAt }]
@@ -53,6 +55,151 @@ const stageJsonTextarea = document.getElementById('stageJsonTextarea');
 const stageJsonFileInput = document.getElementById('stageJsonFileInput');
 const stageImportError = document.getElementById('stageImportError');
 
+/* ==================== Date & Ebbinghaus Helpers ==================== */
+function getTodayStr() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function addDays(dateStr, days) {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const dt = new Date(y, m - 1, d);
+  dt.setDate(dt.getDate() + days);
+  const ny = dt.getFullYear();
+  const nm = String(dt.getMonth() + 1).padStart(2, '0');
+  const nd = String(dt.getDate()).padStart(2, '0');
+  return `${ny}-${nm}-${nd}`;
+}
+
+function diffDays(fromDateStr, toDateStr) {
+  const [y1, m1, d1] = fromDateStr.split('-').map(Number);
+  const [y2, m2, d2] = toDateStr.split('-').map(Number);
+  const t1 = new Date(y1, m1 - 1, d1).getTime();
+  const t2 = new Date(y2, m2 - 1, d2).getTime();
+  return Math.round((t2 - t1) / 86400000);
+}
+
+function formatShortDate(dateStr) {
+  if (!dateStr) return '—';
+  const today = getTodayStr();
+  const diff = diffDays(today, dateStr);
+  if (diff === 0) return '今天';
+  if (diff === 1) return '明天';
+  if (diff === 2) return '后天';
+  if (diff < 0) return `逾期 ${Math.abs(diff)} 天`;
+  return dateStr.slice(5);
+}
+
+function syncCompletedUnitsToEbbinghaus() {
+  if (!state.reviewRecords || typeof state.reviewRecords !== 'object') {
+    state.reviewRecords = {};
+  }
+  const today = getTodayStr();
+  let changed = false;
+  (state.completedUnits || []).forEach((uid) => {
+    if (!state.reviewRecords[uid]) {
+      state.reviewRecords[uid] = {
+        firstLearnedDate: today,
+        stageIndex: 0,
+        nextReviewDate: addDays(today, EBBINGHAUS_INTERVALS[0]),
+        history: [today]
+      };
+      changed = true;
+    }
+  });
+  if (changed) saveState();
+}
+
+function enrollUnitInEbbinghaus(unitId) {
+  const today = getTodayStr();
+  if (!state.reviewRecords[unitId]) {
+    state.reviewRecords[unitId] = {
+      firstLearnedDate: today,
+      stageIndex: 0,
+      nextReviewDate: addDays(today, EBBINGHAUS_INTERVALS[0]),
+      history: [today]
+    };
+  }
+}
+
+function completeEbbinghausReview(unitId) {
+  const rec = state.reviewRecords[unitId];
+  if (!rec) return null;
+  const today = getTodayStr();
+  const nextStage = rec.stageIndex + 1;
+  rec.history = Array.isArray(rec.history) ? rec.history : [];
+  rec.history.push(today);
+  rec.stageIndex = nextStage;
+
+  if (nextStage >= EBBINGHAUS_INTERVALS.length) {
+    rec.nextReviewDate = null; // All 6 Ebbinghaus rounds mastered
+  } else {
+    const gap = EBBINGHAUS_INTERVALS[nextStage] - EBBINGHAUS_INTERVALS[nextStage - 1];
+    rec.nextReviewDate = addDays(today, Math.max(1, gap));
+  }
+  saveState();
+  return rec;
+}
+
+function getDueReviews() {
+  if (!stageData?.units) return [];
+  const today = getTodayStr();
+  const due = [];
+  stageData.units.forEach((u) => {
+    const rec = state.reviewRecords?.[u.id];
+    if (!rec || !rec.nextReviewDate) return;
+    const overdueDays = diffDays(rec.nextReviewDate, today);
+    if (overdueDays >= 0) {
+      due.push({
+        unit: u,
+        rec,
+        overdueDays,
+        roundNum: rec.stageIndex + 1,
+        intervalDay: EBBINGHAUS_INTERVALS[rec.stageIndex]
+      });
+    }
+  });
+  return due.sort((a, b) => b.overdueDays - a.overdueDays);
+}
+
+function getNextUnlearnedUnit() {
+  if (!stageData?.units) return null;
+  return stageData.units.find((u) => !state.completedUnits.includes(u.id)) || null;
+}
+
+function buildEbbinghausMarkdown() {
+  const today = getTodayStr();
+  const lines = [
+    `# 艾宾浩斯学习与复习计划（${today}）`,
+    '',
+    `> 复习曲线：第 1 / 2 / 4 / 7 / 15 / 30 天（共 6 轮巩固）`,
+    '',
+    '| 单元 | 主题 | 首学日期 | 当前轮次 | 下次复习 | 状态 |',
+    '| :--- | :--- | :--- | :--- | :--- | :--- |'
+  ];
+  (stageData?.units || []).forEach((u) => {
+    const rec = state.reviewRecords?.[u.id];
+    if (!rec) {
+      lines.push(`| ${u.id} | ${u.title} | — | 0/6 | 待首学 | 未开始 |`);
+      return;
+    }
+    const mastered = rec.stageIndex >= EBBINGHAUS_INTERVALS.length || !rec.nextReviewDate;
+    const status = mastered
+      ? '已长时掌握'
+      : diffDays(rec.nextReviewDate, today) >= 0
+        ? '今日到期'
+        : '计划中';
+    lines.push(
+      `| ${u.id} | ${u.title} | ${rec.firstLearnedDate} | ${Math.min(rec.stageIndex, 6)}/6 | ${rec.nextReviewDate || '已完成'} | ${status} |`
+    );
+  });
+  return lines.join('\n');
+}
+
+/* ==================== Core State & Utils ==================== */
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -86,7 +233,7 @@ function showToast(msg) {
   toastEl.textContent = msg;
   toastEl.classList.remove('hidden');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 2400);
+  toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 2600);
 }
 
 /* ==================== Speech Synthesis ==================== */
@@ -262,6 +409,7 @@ async function loadInitialData() {
     state.currentUnitId = stageData.units[0].id;
   }
 
+  syncCompletedUnitsToEbbinghaus();
   populateUnitSelect();
   switchTab(state.activeTab, false);
   renderAll();
@@ -270,10 +418,14 @@ async function loadInitialData() {
 function populateUnitSelect() {
   const isCustom = Boolean(localStorage.getItem(CUSTOM_STAGE_KEY));
   stageLabelEl.textContent = `${stageData.stageId.toUpperCase()} · ${stageData.units.length} 单元${isCustom ? ' (已导入自定义库)' : ''}`;
+  const today = getTodayStr();
   unitSelectEl.innerHTML = stageData.units
     .map((u) => {
-      const done = state.completedUnits.includes(u.id) ? '✓ ' : '';
-      return `<option value="${escapeHtml(u.id)}" ${u.id === state.currentUnitId ? 'selected' : ''}>${done}${escapeHtml(u.id)} · ${escapeHtml(u.title)}</option>`;
+      const rec = state.reviewRecords?.[u.id];
+      let prefix = '';
+      if (rec?.nextReviewDate && diffDays(rec.nextReviewDate, today) >= 0) prefix = '⏰ ';
+      else if (state.completedUnits.includes(u.id)) prefix = '✓ ';
+      return `<option value="${escapeHtml(u.id)}" ${u.id === state.currentUnitId ? 'selected' : ''}>${prefix}${escapeHtml(u.id)} · ${escapeHtml(u.title)}</option>`;
     })
     .join('');
 }
@@ -334,6 +486,61 @@ function renderAll() {
 }
 
 /* ==================== TAB 1: 今日学习 ==================== */
+function renderEbbinghausBanner() {
+  const dueList = getDueReviews();
+  const nextNew = getNextUnlearnedUnit();
+
+  if (dueList.length === 0) {
+    return `
+      <div class="card eb-banner all-clear" style="padding:12px 14px;">
+        <div class="section-header" style="margin-bottom:0;">
+          <div>
+            <strong style="font-size:14px;">✅ 今日艾宾浩斯复习已清零</strong>
+            <div class="muted-text" style="font-size:12px;">
+              ${nextNew ? `建议今日新学：${escapeHtml(nextNew.id)} · ${escapeHtml(nextNew.title)}` : '本阶段 15 单元已全部首学完成！'}
+            </div>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="openEbPlanBtn">复习计划</button>
+        </div>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="card eb-banner" style="padding:14px;">
+      <div class="section-header" style="margin-bottom:4px;">
+        <div>
+          <strong style="font-size:15px;">📅 今日艾宾浩斯待复习 (${dueList.length})</strong>
+          <div class="muted-text" style="font-size:12px;">遵循 1/2/4/7/15/30 天抗遗忘曲线，建议先挖空/遮词复习再打卡。</div>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="openEbPlanBtn">全部计划</button>
+      </div>
+      <div class="eb-due-list">
+        ${dueList
+          .slice(0, 4)
+          .map(
+            (item) => `
+            <div class="eb-due-item">
+              <div class="eb-due-info">
+                <div class="eb-due-title">${escapeHtml(item.unit.id)} · ${escapeHtml(item.unit.title)}</div>
+                <div class="eb-due-meta">
+                  第 ${item.roundNum}/6 轮 (+${item.intervalDay}天)${item.overdueDays > 0 ? ` · <span style="color:var(--danger);font-weight:700;">已逾期 ${item.overdueDays} 天</span>` : ' · 今日到期'}
+                </div>
+              </div>
+              <div class="btn-row" style="gap:6px;">
+                <button type="button" class="btn btn-secondary btn-sm" data-eb-go="${escapeHtml(item.unit.id)}">去复习</button>
+                <button type="button" class="btn btn-primary btn-sm" data-eb-done="${escapeHtml(item.unit.id)}">✓ 打卡</button>
+              </div>
+            </div>
+          `
+          )
+          .join('')}
+        ${dueList.length > 4 ? `<div class="muted-text" style="font-size:12px;text-align:center;">还有 ${dueList.length - 4} 个待复习单元，点右上角「全部计划」查看</div>` : ''}
+      </div>
+    </div>
+  `;
+}
+
 function renderReadingLineHtml(unit, line, lineIdx) {
   const rawEn = line.en || '';
 
@@ -362,7 +569,6 @@ function renderReadingLineHtml(unit, line, lineIdx) {
     return out;
   }
 
-  // Highlight core vocab words in 'en' and 'bilingual' modes
   const vocabMap = new Map();
   unit.vocab.forEach((v, idx) => {
     const base = v.word.toLowerCase();
@@ -560,6 +766,9 @@ function renderStudy() {
   const unit = getCurrentUnit();
   if (!unit) return;
   const isDone = state.completedUnits.includes(unit.id);
+  const rec = state.reviewRecords?.[unit.id];
+  const today = getTodayStr();
+  const isDueToday = Boolean(rec?.nextReviewDate && diffDays(rec.nextReviewDate, today) >= 0);
   const hasReading = Boolean(unit.reading?.lines?.length);
   const activeSubTab = (!hasReading && state.studySubTab === 'reading') ? 'vocab' : (state.studySubTab || 'reading');
 
@@ -569,18 +778,27 @@ function renderStudy() {
   else subContentHtml = renderGrammarSection(unit);
 
   studyContainer.innerHTML = `
+    ${renderEbbinghausBanner()}
+
     <div class="card unit-hero">
       <div class="hero-top">
         <span class="pill pill-light">${escapeHtml(unit.id)}</span>
-        <span class="pill pill-light">预计 ${escapeHtml(unit.estimatedMinutes)} 分钟</span>
+        <span class="pill pill-light">
+          ${rec ? (rec.nextReviewDate ? `艾宾浩斯 ${rec.stageIndex}/6 · 下次 ${escapeHtml(formatShortDate(rec.nextReviewDate))}` : '艾宾浩斯 6/6 已掌握') : `预计 ${escapeHtml(unit.estimatedMinutes)} 分钟`}
+        </span>
       </div>
       <h2 style="margin:0;font-size:20px;">${escapeHtml(unit.title)}</h2>
       <p class="muted-text">${escapeHtml(stageData.title)}</p>
       <div class="btn-row" style="margin-top:14px;">
         <button type="button" class="btn btn-sm ${isDone ? 'btn-accent' : 'btn-secondary'}" id="toggleUnitDoneBtn">
-          ${isDone ? '✓ 已完成本单元' : '标记本单元已学'}
+          ${isDone ? '✓ 已完成首学' : '标记已学 · 加入复习计划'}
         </button>
-        <button type="button" class="btn btn-sm btn-accent" id="goQuizBtn">去做随堂小测 (${unit.quizzes.length}题) →</button>
+        ${
+          isDueToday
+            ? `<button type="button" class="btn btn-sm btn-primary" id="heroCompleteReviewBtn">✓ 完成第 ${rec.stageIndex + 1} 轮复习</button>`
+            : ''
+        }
+        <button type="button" class="btn btn-sm btn-accent" id="goQuizBtn">随堂小测 (${unit.quizzes.length}题) →</button>
       </div>
     </div>
 
@@ -593,13 +811,56 @@ function renderStudy() {
     ${subContentHtml}
   `;
 
+  // Ebbinghaus banner actions
+  document.getElementById('openEbPlanBtn')?.addEventListener('click', () => switchTab('progress'));
+
+  studyContainer.querySelectorAll('[data-eb-go]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.currentUnitId = btn.dataset.ebGo;
+      state.studySubTab = 'reading';
+      state.readingMode = 'cloze';
+      resetUnitViewEphemeralState();
+      saveState();
+      populateUnitSelect();
+      renderStudy();
+      showToast(`已切到 ${state.currentUnitId} 挖空复习模式`);
+    });
+  });
+
+  studyContainer.querySelectorAll('[data-eb-done]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const uid = btn.dataset.ebDone;
+      const updated = completeEbbinghausReview(uid);
+      populateUnitSelect();
+      renderStudy();
+      if (updated?.nextReviewDate) {
+        showToast(`${uid} 第 ${updated.stageIndex} 轮打卡完成！下次复习：${formatShortDate(updated.nextReviewDate)}`);
+      } else {
+        showToast(`🎉 ${uid} 已完成全部 6 轮艾宾浩斯复习！`);
+      }
+    });
+  });
+
+  document.getElementById('heroCompleteReviewBtn')?.addEventListener('click', () => {
+    const updated = completeEbbinghausReview(unit.id);
+    populateUnitSelect();
+    renderStudy();
+    if (updated?.nextReviewDate) {
+      showToast(`${unit.id} 第 ${updated.stageIndex} 轮打卡完成！下次复习：${formatShortDate(updated.nextReviewDate)}`);
+    } else {
+      showToast(`🎉 ${unit.id} 已完成全部 6 轮艾宾浩斯复习！`);
+    }
+  });
+
   document.getElementById('toggleUnitDoneBtn').addEventListener('click', () => {
     if (state.completedUnits.includes(unit.id)) {
       state.completedUnits = state.completedUnits.filter((id) => id !== unit.id);
-      showToast('已取消完成标记');
+      delete state.reviewRecords[unit.id];
+      showToast('已取消首学标记并移出复习计划');
     } else {
       state.completedUnits.push(unit.id);
-      showToast(`已完成 ${unit.id}！`);
+      enrollUnitInEbbinghaus(unit.id);
+      showToast(`已完成 ${unit.id}！已加入艾宾浩斯计划（明天第1轮复习）`);
     }
     saveState();
     populateUnitSelect();
@@ -886,7 +1147,7 @@ function renderQuiz() {
 
 /* ==================== TAB 3: 错题本 ==================== */
 function buildMistakesMarkdown() {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = getTodayStr();
   const lines = [`# 错题记录（${today}）`, ''];
   if (!state.mistakes.length) {
     lines.push('暂无错题记录。');
@@ -981,7 +1242,7 @@ function renderMistakes() {
   `;
 
   document.getElementById('exportMdBtn')?.addEventListener('click', () => {
-    const today = new Date().toISOString().slice(0, 10);
+    const today = getTodayStr();
     downloadTextFile(`${today}-错题记录.md`, buildMistakesMarkdown(), 'text/markdown;charset=utf-8');
     showToast('已下载错题本 Markdown');
   });
@@ -992,7 +1253,7 @@ function renderMistakes() {
       await navigator.clipboard.writeText(md);
       showToast('已复制 Markdown 到剪贴板');
     } catch {
-      downloadTextFile(`${new Date().toISOString().slice(0, 10)}-错题记录.md`, md, 'text/markdown;charset=utf-8');
+      downloadTextFile(`${getTodayStr()}-错题记录.md`, md, 'text/markdown;charset=utf-8');
       showToast('剪贴板受限，已转为下载文件');
     }
   });
@@ -1022,27 +1283,117 @@ function renderMistakes() {
 }
 
 /* ==================== TAB 4: 我的进度 ==================== */
+function renderEbbinghausProgressCard() {
+  const today = getTodayStr();
+  const weekDays = [];
+  for (let i = 0; i < 7; i += 1) {
+    const dateStr = addDays(today, i);
+    let count = 0;
+    (stageData?.units || []).forEach((u) => {
+      const rec = state.reviewRecords?.[u.id];
+      if (!rec?.nextReviewDate) return;
+      if (i === 0) {
+        if (diffDays(rec.nextReviewDate, today) >= 0) count += 1;
+      } else if (rec.nextReviewDate === dateStr) {
+        count += 1;
+      }
+    });
+    const label = i === 0 ? '今天' : i === 1 ? '明天' : dateStr.slice(5);
+    weekDays.push({ dateStr, label, count, isToday: i === 0 });
+  }
+
+  return `
+    <div class="card">
+      <div class="section-header" style="margin-bottom:4px;">
+        <div>
+          <h3 class="section-title">📅 艾宾浩斯复习计划（未来 7 天）</h3>
+          <p class="muted-text" style="font-size:12px;">曲线节点：+1天 → +2天 → +4天 → +7天 → +15天 → +30天</p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="exportEbMdBtn">导出计划</button>
+      </div>
+
+      <div class="eb-week-strip">
+        ${weekDays
+          .map(
+            (d) => `
+            <div class="eb-day-cell ${d.isToday ? 'today' : ''} ${d.count > 0 ? 'has-due' : ''}">
+              <div class="eb-day-label">${escapeHtml(d.label)}</div>
+              <div class="eb-day-count">${d.count}</div>
+            </div>
+          `
+          )
+          .join('')}
+      </div>
+
+      ${(stageData?.units || [])
+        .map((u) => {
+          const rec = state.reviewRecords?.[u.id];
+          const isMastered = Boolean(rec && (rec.stageIndex >= EBBINGHAUS_INTERVALS.length || !rec.nextReviewDate));
+          const isDue = Boolean(rec?.nextReviewDate && diffDays(rec.nextReviewDate, today) >= 0);
+
+          let badgeCls = 'pill-neutral';
+          let badgeText = '待首学';
+          if (isMastered) {
+            badgeCls = 'pill-success';
+            badgeText = '长时掌握';
+          } else if (isDue) {
+            badgeCls = 'pill-danger';
+            badgeText = formatShortDate(rec.nextReviewDate);
+          } else if (rec) {
+            badgeCls = 'pill-exam';
+            badgeText = `下次 ${formatShortDate(rec.nextReviewDate)}`;
+          }
+
+          return `
+            <div class="eb-plan-row">
+              <div style="flex:1 1 200px;min-width:0;cursor:pointer;" data-jump-unit="${escapeHtml(u.id)}">
+                <div><strong>${escapeHtml(u.id)}</strong> · ${escapeHtml(u.title)}</div>
+                <div class="eb-dots">
+                  ${EBBINGHAUS_INTERVALS.map((day, idx) => {
+                    let dotCls = 'eb-dot';
+                    if (rec && idx < rec.stageIndex) dotCls += ' done';
+                    else if (rec && idx === rec.stageIndex && !isMastered) dotCls += ' current';
+                    return `<span class="${dotCls}">+${day}d</span>`;
+                  }).join('')}
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span class="pill ${badgeCls}">${escapeHtml(badgeText)}</span>
+                ${
+                  isDue
+                    ? `<button type="button" class="btn btn-primary btn-sm" data-eb-prog-done="${escapeHtml(u.id)}">✓ 打卡</button>`
+                    : ''
+                }
+              </div>
+            </div>
+          `;
+        })
+        .join('')}
+    </div>
+  `;
+}
+
 function renderProgress() {
   const totalUnits = stageData?.units?.length || 0;
   const doneUnits = state.completedUnits.filter((id) => stageData.units.some((u) => u.id === id)).length;
+  const dueCount = getDueReviews().length;
   const attempts = Object.values(state.quizAttempts).filter((a) => a.submitted);
   const accuracy = attempts.length ? Math.round((attempts.filter((a) => a.isCorrect).length / attempts.length) * 100) : 0;
-  const pendingMistakes = state.mistakes.filter((m) => m.status !== 'mastered').length;
   const studyMins = Math.floor(state.studySeconds / 60);
 
   progressContainer.innerHTML = `
     <div class="stats-grid">
       <div class="stat-card">
         <div class="stat-value">${doneUnits} / ${totalUnits}</div>
-        <div class="stat-label">本阶段已完成单元</div>
+        <div class="stat-label">已首学单元</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" style="${dueCount > 0 ? 'color:var(--accent);' : ''}">${dueCount}</div>
+        <div class="stat-label">今日待复习单元</div>
       </div>
       <div class="stat-card">
         <div class="stat-value">${accuracy}%</div>
         <div class="stat-label">随堂小测正确率 (${attempts.length}题)</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-value">${pendingMistakes}</div>
-        <div class="stat-label">待复习错题</div>
       </div>
       <div class="stat-card">
         <div class="stat-value">${studyMins} min</div>
@@ -1050,26 +1401,7 @@ function renderProgress() {
       </div>
     </div>
 
-    <div class="card">
-      <div class="section-header">
-        <h3 class="section-title">本阶段单元目录（点击直达）</h3>
-      </div>
-      ${stageData.units
-        .map((u) => {
-          const done = state.completedUnits.includes(u.id);
-          const hasReading = Boolean(u.reading?.lines?.length);
-          return `
-            <div class="unit-progress-item" data-jump-unit="${escapeHtml(u.id)}">
-              <div>
-                <strong>${escapeHtml(u.id)}</strong> · ${escapeHtml(u.title)}
-                <div class="muted-text">${hasReading ? '1 篇课文 · ' : ''}${u.vocab.length} 词 · ${u.grammarAnchors.length} 考点 · ${u.quizzes.length} 题</div>
-              </div>
-              <span class="pill ${done ? 'pill-success' : 'pill-neutral'}">${done ? '已学' : '未学'}</span>
-            </div>
-          `;
-        })
-        .join('')}
-    </div>
+    ${renderEbbinghausProgressCard()}
 
     <div class="card">
       <div class="section-header">
@@ -1106,6 +1438,11 @@ function renderProgress() {
     </div>
   `;
 
+  document.getElementById('exportEbMdBtn')?.addEventListener('click', () => {
+    downloadTextFile(`${getTodayStr()}-艾宾浩斯复习计划.md`, buildEbbinghausMarkdown(), 'text/markdown;charset=utf-8');
+    showToast('已下载艾宾浩斯复习计划 Markdown');
+  });
+
   progressContainer.querySelectorAll('[data-jump-unit]').forEach((el) => {
     el.addEventListener('click', () => {
       state.currentUnitId = el.dataset.jumpUnit;
@@ -1116,6 +1453,21 @@ function renderProgress() {
     });
   });
 
+  progressContainer.querySelectorAll('[data-eb-prog-done]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const uid = btn.dataset.ebProgDone;
+      const updated = completeEbbinghausReview(uid);
+      populateUnitSelect();
+      renderProgress();
+      if (updated?.nextReviewDate) {
+        showToast(`${uid} 第 ${updated.stageIndex} 轮打卡完成！下次复习：${formatShortDate(updated.nextReviewDate)}`);
+      } else {
+        showToast(`🎉 ${uid} 已完成全部 6 轮艾宾浩斯复习！`);
+      }
+    });
+  });
+
   document.getElementById('openImportStageBtn').addEventListener('click', () => {
     stageImportError.classList.add('hidden');
     stageJsonTextarea.value = '';
@@ -1123,8 +1475,7 @@ function renderProgress() {
   });
 
   document.getElementById('exportBackupBtn').addEventListener('click', () => {
-    const today = new Date().toISOString().slice(0, 10);
-    downloadTextFile(`study-progress-backup-${today}.json`, JSON.stringify(state, null, 2), 'application/json');
+    downloadTextFile(`study-progress-backup-${getTodayStr()}.json`, JSON.stringify(state, null, 2), 'application/json');
     showToast('已导出学习进度备份');
   });
 
@@ -1134,6 +1485,7 @@ function renderProgress() {
     try {
       const parsed = JSON.parse(await file.text());
       state = { ...defaultProgressState(), ...parsed };
+      syncCompletedUnitsToEbbinghaus();
       saveState();
       renderAll();
       showToast('已恢复学习进度备份');
@@ -1173,6 +1525,7 @@ document.getElementById('confirmImportStageBtn').addEventListener('click', () =>
     stageData = parsed;
     state.currentUnitId = stageData.units[0].id;
     resetUnitViewEphemeralState();
+    syncCompletedUnitsToEbbinghaus();
     saveState();
     closeImportModal();
     renderAll();
