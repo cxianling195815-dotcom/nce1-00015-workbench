@@ -410,7 +410,7 @@ function validateStagePayload(data) {
 }
 
 async function loadInitialData() {
-  const manifestRes = await fetch('./data/manifest-data.json');
+  const manifestRes = await fetch('./data/manifest-data.json', { cache: 'no-cache' });
   manifestData = await manifestRes.json();
 
   const customRaw = localStorage.getItem(CUSTOM_STAGE_KEY);
@@ -427,7 +427,7 @@ async function loadInitialData() {
 
   if (!stageData) {
     const activeStage = manifestData.stages.find((s) => s.status === 'active') || manifestData.stages[0];
-    const stageRes = await fetch(activeStage.dataUrl);
+    const stageRes = await fetch(activeStage.dataUrl, { cache: 'no-cache' });
     stageData = await stageRes.json();
   }
 
@@ -443,7 +443,8 @@ async function loadInitialData() {
 
 function populateUnitSelect() {
   const isCustom = Boolean(localStorage.getItem(CUSTOM_STAGE_KEY));
-  stageLabelEl.textContent = `${stageData.stageId.toUpperCase()} · ${stageData.units.length} 单元${isCustom ? ' (已导入自定义库)' : ''}`;
+  const verTag = stageData.version ? ` · v${stageData.version}` : '';
+  stageLabelEl.textContent = `${stageData.stageId.toUpperCase()} · ${stageData.units.length} 单元${verTag}${isCustom ? ' (自定义库)' : ''}`;
   const today = getTodayStr();
   unitSelectEl.innerHTML = stageData.units
     .map((u) => {
@@ -1832,5 +1833,13 @@ loadInitialData().catch((err) => {
 });
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  navigator.serviceWorker.register('./sw.js').catch(() => {});
+  let swRefreshing = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (swRefreshing) return;
+    swRefreshing = true;
+    window.location.reload();
+  });
+  navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((reg) => {
+    reg.update().catch(() => {});
+  }).catch(() => {});
 }
