@@ -1,0 +1,17 @@
+{
+  "name": "新概念一 × 自考英语二(00015) 学习台",
+  "short_name": "英语学习台",
+  "description": "移动端零依赖 PWA：新概念英语第一册与自考英语(二)00015考点融合学习工作台",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#1e3a5f",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

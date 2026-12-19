@@ -1,0 +1,33 @@
+{
+  "appTitle": "新概念一 × 自考英语二(00015) 移动学习台",
+  "stages": [
+    {
+      "stageId": "stage1-l1-30",
+      "title": "Stage 1：零基础破冰与核心句型（L1–30）",
+      "range": "Lesson 1–30",
+      "status": "active",
+      "dataUrl": "./data/stage1-l1-30.json"
+    },
+    {
+      "stageId": "stage2-l31-70",
+      "title": "Stage 2：时态入门与日常交际（L31–70）",
+      "range": "Lesson 31–70",
+      "status": "planned",
+      "dataUrl": "./data/stage2-l31-70.json"
+    },
+    {
+      "stageId": "stage3-l71-110",
+      "title": "Stage 3：进阶时态与复合句（L71–110）",
+      "range": "Lesson 71–110",
+      "status": "planned",
+      "dataUrl": "./data/stage3-l71-110.json"
+    },
+    {
+      "stageId": "stage4-l111-144",
+      "title": "Stage 4：从句冲刺与 00015 衔接（L111–144）",
+      "range": "Lesson 111–144",
+      "status": "planned",
+      "dataUrl": "./data/stage4-l111-144.json"
+    }
+  ]
+}

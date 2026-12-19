@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e3a5f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>新概念一 × 自考英语二(00015) 学习台</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="apple-touch-icon" href="./assets/icon.svg" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="header-main">
+        <div>
+          <p class="eyebrow" id="stageLabel">STAGE 1 · L1–30</p>
+          <h1 class="app-title">英语学习工作台</h1>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="切换深浅色模式" title="切换深浅色模式">☾</button>
+        </div>
+      </div>
+
+      <div class="unit-toolbar" id="unitToolbar">
+        <label class="sr-only" for="unitSelect">选择学习单元</label>
+        <select id="unitSelect" class="unit-select"></select>
+        <div class="timer-pill" role="region" aria-label="30分钟专注计时器">
+          <span class="timer-display" id="timerDisplay">30:00</span>
+          <button type="button" class="timer-btn" id="timerToggleBtn">开始</button>
+          <button type="button" class="timer-btn timer-reset" id="timerResetBtn" title="重置计时">↺</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content" id="mainContent">
+      <!-- Tab 1: 今日学习 -->
+      <section class="tab-panel active" id="panel-study" data-panel="study">
+        <div id="studyContainer"></div>
+      </section>
+
+      <!-- Tab 2: 随堂小测 -->
+      <section class="tab-panel" id="panel-quiz" data-panel="quiz">
+        <div id="quizContainer"></div>
+      </section>
+
+      <!-- Tab 3: 错题本 -->
+      <section class="tab-panel" id="panel-mistakes" data-panel="mistakes">
+        <div id="mistakesContainer"></div>
+      </section>
+
+      <!-- Tab 4: 我的进度 -->
+      <section class="tab-panel" id="panel-progress" data-panel="progress">
+        <div id="progressContainer"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="主导航">
+      <button type="button" class="nav-item active" data-tab="study">
+        <span class="nav-icon" aria-hidden="true">📖</span>
+        <span class="nav-label">今日学习</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="quiz">
+        <span class="nav-icon" aria-hidden="true">✍️</span>
+        <span class="nav-label">随堂小测</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="mistakes">
+        <span class="nav-icon" aria-hidden="true">📌</span>
+        <span class="nav-label">错题本</span>
+        <span class="nav-badge hidden" id="mistakeNavBadge">0</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="progress">
+        <span class="nav-icon" aria-hidden="true">📊</span>
+        <span class="nav-label">我的进度</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Stage JSON Import Modal -->
+  <div class="modal-backdrop hidden" id="importStageModal" role="dialog" aria-modal="true" aria-labelledby="importModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="importModalTitle">导入网页端生成的阶段 JSON</h2>
+        <button type="button" class="icon-btn" id="closeImportModalBtn" aria-label="关闭">✕</button>
+      </div>
+      <p class="muted-text">将网页端高阶 Gemini 生成的 <code>stage1-l1-30.json</code> 粘贴到下方，或选择本地 JSON 文件即可立即替换本地题库。</p>
+      <div class="file-row">
+        <label class="btn btn-secondary btn-sm">
+          选择 .json 文件
+          <input type="file" id="stageJsonFileInput" accept=".json,application/json" hidden />
+        </label>
+        <button type="button" class="btn btn-ghost btn-sm" id="resetStageDataBtn">恢复默认种子包</button>
+      </div>
+      <textarea id="stageJsonTextarea" class="json-textarea" rows="8" placeholder='{"stageId": "stage1-l1-30", "title": "...", "units": [...]}'></textarea>
+      <p class="error-text hidden" id="stageImportError"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="cancelImportModalBtn">取消</button>
+        <button type="button" class="btn btn-primary" id="confirmImportStageBtn">校验并导入</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./assets/app.js"></script>
+</body>
+</html>
